@@ -11,14 +11,10 @@ import pluginQuery from '@tanstack/eslint-plugin-query'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 
-const compat = new FlatCompat({
-  baseDirectory: __dirname
-})
+const compat = new FlatCompat({ baseDirectory: __dirname })
 
 const eslintConfig = [
-  {
-    ignores: ['node_modules', '.next', 'next-env.d.ts', 'plopfile.js']
-  },
+  { ignores: ['node_modules', '.next', 'next-env.d.ts', 'plopfile.js'] },
   ...compat.extends(
     'next/core-web-vitals',
     'next/typescript',
@@ -47,41 +43,20 @@ const eslintConfig = [
       '@typescript-eslint/no-import-type-side-effects': 'error',
       '@typescript-eslint/no-inferrable-types': [
         'warn',
-        {
-          ignoreParameters: false,
-          ignoreProperties: false
-        }
+        { ignoreParameters: false, ignoreProperties: false }
       ],
       '@typescript-eslint/no-unsafe-argument': 'warn',
       '@typescript-eslint/no-unsafe-call': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
       'arrow-body-style': ['warn', 'as-needed'],
       curly: ['warn', 'all'],
-      eqeqeq: [
-        'error',
-        'always',
-        {
-          null: 'ignore'
-        }
-      ],
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
       'func-style': ['warn', 'expression'],
-      'no-console': [
-        'warn',
-        {
-          allow: ['warn', 'error']
-        }
-      ],
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
       'no-lonely-if': 'warn',
       'no-restricted-imports': [
         'error',
-        {
-          paths: [
-            {
-              message: 'Use `next/navigation`.',
-              name: 'next/router'
-            }
-          ]
-        }
+        { paths: [{ message: 'Use `next/navigation`.', name: 'next/router' }] }
       ],
       'no-restricted-syntax': [
         'warn',
@@ -109,15 +84,6 @@ const eslintConfig = [
       'no-template-curly-in-string': 'error',
       'no-unused-vars': 'off',
       'no-useless-rename': 'warn',
-      'object-curly-newline': [
-        'warn',
-        {
-          ObjectExpression: {
-            minProperties: 2,
-            multiline: true
-          }
-        }
-      ],
       'object-shorthand': ['warn', 'always'],
       'padding-line-between-statements': [
         'warn',
@@ -126,21 +92,9 @@ const eslintConfig = [
           next: ['class', 'const', 'export', 'function', 'let', 'var'],
           prev: 'import'
         },
-        {
-          blankLine: 'always',
-          next: '*',
-          prev: 'directive'
-        },
-        {
-          blankLine: 'any',
-          next: 'directive',
-          prev: 'directive'
-        },
-        {
-          blankLine: 'always',
-          next: 'return',
-          prev: '*'
-        },
+        { blankLine: 'always', next: '*', prev: 'directive' },
+        { blankLine: 'any', next: 'directive', prev: 'directive' },
+        { blankLine: 'always', next: 'return', prev: '*' },
         {
           blankLine: 'always',
           next: ['do', 'for', 'if', 'switch', 'try', 'while', 'with'],
@@ -155,28 +109,13 @@ const eslintConfig = [
       'perfectionist/sort-imports': 'off',
       'perfectionist/sort-jsx-props': 'off',
       'prefer-template': 'warn',
-      quotes: [
-        'warn',
-        'single',
-        {
-          avoidEscape: true
-        }
-      ],
+      quotes: ['warn', 'single', { avoidEscape: true }],
       'react/button-has-type': 'warn',
       'react/jsx-curly-brace-presence': [
         'warn',
-        {
-          children: 'never',
-          propElementValues: 'always',
-          props: 'never'
-        }
+        { children: 'never', propElementValues: 'always', props: 'never' }
       ],
-      'react/jsx-no-useless-fragment': [
-        'warn',
-        {
-          allowExpressions: false
-        }
-      ],
+      'react/jsx-no-useless-fragment': ['warn', { allowExpressions: false }],
       'react/jsx-sort-props': [
         'warn',
         {
@@ -242,12 +181,8 @@ const eslintConfig = [
   },
   {
     files: ['**/*.{ts,tsx}'],
-    plugins: {
-      tsdoc
-    },
-    rules: {
-      'tsdoc/syntax': 'warn'
-    }
+    plugins: { tsdoc },
+    rules: { 'tsdoc/syntax': 'warn' }
   }
 ]
 
