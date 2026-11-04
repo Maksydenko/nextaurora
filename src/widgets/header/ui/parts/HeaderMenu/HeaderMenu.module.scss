@@ -151,12 +151,4 @@
       font-size: rem(24);
     }
   }
-
-  // .headerMenu__localeSwitcher
-  &__localeSwitcher,
-  // .headerMenu__themeSwitcher
-  &__themeSwitcher {
-    display: flex;
-    align-items: center;
-  }
 }

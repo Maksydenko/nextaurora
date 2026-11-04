@@ -28,9 +28,9 @@ export const HeaderMenu = ({
 
   const nav = (
     <nav className={s.headerMenu__content}>
-      <LocaleSwitcher className={s.headerMenu__localeSwitcher} />
+      <LocaleSwitcher />
 
-      <ThemeSwitcher className={s.headerMenu__themeSwitcher} />
+      <ThemeSwitcher />
     </nav>
   )
 
