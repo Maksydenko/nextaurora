@@ -9,12 +9,12 @@ Applies to the **frontend TypeScript/TSX source tree**. Comments for agents and 
 
 ## TSDoc block shape
 
-- Use a **multi-line** block: **`/**`** on its own first line; each body line uses the usual TSDoc margin (**asterisk, then one space, then text**); **`*/`** on its own last line. Do **not** put the whole comment on one line.
+- Use a **multi-line** block: **`/**`** on its own first line; each body line uses the usual TSDoc margin (**asterisk, then one space, then text**); **`\*/`** on its own last line. Do **not\*\* put the whole comment on one line.
 
 ## When TSDoc is mandatory
 
 - **Hook modules**: any **`*.ts`** and **`*.tsx`** whose basename is **`use` + PascalCase** (often one hook per file under **`hooks/`** or colocated). Put a TSDoc block **on each exported hook**, immediately above the **`export const`** or **`export function`** line that declares the hook (name must start with **`use`**). See [Custom hooks](#custom-hooks).
-- **Role-suffixed modules**: any **`*.ts`** and **`*.tsx`** whose basename includes a **role suffix** per **`front/eslint.config.js`** **`groups`**. Put TSDoc **on every exported** binding, **except** in **`*.enum.ts`** when the **`const`** map with **`as const`** is immediately followed by the matching **`export type Name = ValueOf<typeof Name>`** line. Then document **only** the **`const`**, put **no** TSDoc on the **`type`**, and leave **no** blank line between **`} as const`** and **`export type`**.
+- **Role-suffixed modules**: any **`*.ts`** and **`*.tsx`** whose basename includes a **role suffix** per **`front/eslint.config.ts`** **`groups`**. Put TSDoc **on every exported** binding, **except** in **`*.enum.ts`** when the **`const`** map with **`as const`** is immediately followed by the matching **`export type Name = ValueOf<typeof Name>`** line. Then document **only** the **`const`**, put **no** TSDoc on the **`type`**, and leave **no** blank line between **`} as const`** and **`export type`**.
 - **`*.test.ts`**: one **file-level** TSDoc block at the top of the file is enough (what the suite covers); do not require TSDoc on every test case unless you want it for clarity.
 
 **`*.interface.ts`** and **`*.type.ts`** are role-suffixed; they are covered here and detailed in [Types in dedicated files](#types-in-dedicated-files).

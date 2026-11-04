@@ -1,3 +1,4 @@
+import { defineConfig } from 'eslint/config'
 import perfectionist from 'eslint-plugin-perfectionist'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import tsdoc from 'eslint-plugin-tsdoc'
@@ -13,7 +14,7 @@ const __dirname = dirname(__filename)
 
 const compat = new FlatCompat({ baseDirectory: __dirname })
 
-const eslintConfig = [
+const eslintConfig = defineConfig(
   { ignores: ['node_modules', '.next', 'next-env.d.ts', 'plopfile.js'] },
   ...compat.extends(
     'next/core-web-vitals',
@@ -198,6 +199,6 @@ const eslintConfig = [
       '@typescript-eslint/no-unsafe-argument': 'off'
     }
   }
-]
+)
 
 export default eslintConfig
