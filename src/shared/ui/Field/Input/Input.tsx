@@ -60,13 +60,9 @@ export const Input = <T extends FieldValues>({
       id={name}
       maxLength={maxLength}
       placeholder={placeholder}
-      {...(nativeType !== undefined
-        ? {
-            type: nativeType
-          }
-        : {})}
+      {...(nativeType !== undefined ? { type: nativeType } : {})}
       onBlur={e => {
-        handleBlur(e)
+        void handleBlur(e)
         onBlur?.()
       }}
       onFocus={onFocus}

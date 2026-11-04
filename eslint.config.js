@@ -181,8 +181,22 @@ const eslintConfig = [
   },
   {
     files: ['**/*.{ts,tsx}'],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: __dirname }
+    }
+  },
+  {
+    files: ['**/*.{ts,tsx}'],
     plugins: { tsdoc },
     rules: { 'tsdoc/syntax': 'warn' }
+  },
+  {
+    files: ['**/*.{js,jsx,mjs,cjs}'],
+    rules: {
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
+      '@typescript-eslint/no-floating-promises': 'off',
+      '@typescript-eslint/no-unsafe-argument': 'off'
+    }
   }
 ]
 

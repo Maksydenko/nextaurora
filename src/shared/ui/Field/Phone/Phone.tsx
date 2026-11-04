@@ -96,7 +96,7 @@ export const Phone = <T extends FieldValues>({
       international
       onChange={value => {
         setValue(name, value as PathValue<T, Path<T>>)
-        trigger(name)
+        void trigger(name)
       }}
       {...rest}
       {...restRegister}

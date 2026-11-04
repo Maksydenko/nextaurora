@@ -1,6 +1,6 @@
 import type { NodePlopAPI } from 'plop'
 
-const generator = (plop: NodePlopAPI) => {
+const generator = (plop: NodePlopAPI): void => {
   plop.setGenerator('module', {
     actions: [
       {
@@ -49,8 +49,8 @@ const generator = (plop: NodePlopAPI) => {
         message: "What's the name of this module?",
         name: 'name',
         type: 'input',
-        validate(value) {
-          if (/.+/.test(value)) {
+        validate(value: string) {
+          if (value.length > 0) {
             return true
           }
 

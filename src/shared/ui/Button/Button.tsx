@@ -15,6 +15,12 @@ import { Loader } from '../Loader/Loader'
 
 import s from './Button.module.scss'
 
+interface ButtonChildProps {
+  'aria-disabled'?: boolean
+  children?: ReactNode
+  className?: string
+}
+
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   asChild?: boolean
   icon?: Option<React.ReactNode>
@@ -61,16 +67,10 @@ export const Button = ({
     </div>
   )
 
-  if (asChild && isValidElement(children)) {
+  if (asChild && isValidElement<ButtonChildProps>(children)) {
     return cloneElement(children, {
-      /* eslint-disable-next-line @typescript-eslint/ban-ts-comment */
-      /* @ts-ignore */
       ['aria-disabled']: isDisabled || children.props['aria-disabled'],
-      /* eslint-disable-next-line @typescript-eslint/ban-ts-comment */
-      /* @ts-ignore */
       children: getBodyElement(children.props.children),
-      /* eslint-disable-next-line @typescript-eslint/ban-ts-comment */
-      /* @ts-ignore */
       className: clsx(classNames, children.props.className)
     })
   }
