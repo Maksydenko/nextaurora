@@ -1,35 +1,37 @@
 @use '@/application/styles/module' as *;
 
 .themeSwitcher {
-  display: inline-flex;
-  height: rem(34);
-  padding: rem(3);
-  background: $gray100;
-  border: rem(1) solid var(--border-color);
-  border-radius: rem(8);
+  // .themeSwitcher__body
+  &__body {
+    display: inline-flex;
+    gap: rem(2);
+    padding: rem(3);
+    background: $gray9505;
+    border-radius: rem(999);
 
-   @include on-dark {
-    background: $gray900;
+    @include on-dark {
+      background: $white10;
+    }
   }
 
   // .themeSwitcher__item
   &__item {
-    all: unset;
-    box-sizing: border-box;
     display: grid;
     place-items: center;
+    width: rem(28);
     aspect-ratio: 1;
-    font-size: rem(15);
-    line-height: 1;
-    color: var(--muted-color);
-    user-select: none;
-    border-radius: rem(6);
-    transition: 0.2s ease;
-    transition-property: color, background;
+    color: inherit;
+    cursor: pointer;
+    border-radius: rem(999);
+    transition: background 0.3s ease;
 
     &:focus-visible {
       outline: rem(2) solid $sky500;
       outline-offset: rem(2);
+    }
+
+    &:disabled {
+      cursor: default;
     }
 
     &:hover {
@@ -37,19 +39,21 @@
         color: var(--main-color);
         background: $gray100;
 
-         @include on-dark {
+        @include on-dark {
           background: $white6;
         }
       }
     }
 
     &[data-state='on'] {
-      color: var(--main-color);
-      background: $gray200;
-      box-shadow: 0 rem(1) rem(2) $black6;
+      background: $white;
+      box-shadow:
+        inset 0 0 0 rem(1) $white10,
+        0 0 0 rem(1) $gray95010;
 
-       @include on-dark {
-        background: $gray800;
+      @include on-dark {
+        background: $gray700;
+        box-shadow: inset 0 0 0 rem(1) $white10;
       }
     }
   }
