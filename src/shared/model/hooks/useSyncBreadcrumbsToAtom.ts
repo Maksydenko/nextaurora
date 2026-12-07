@@ -6,7 +6,7 @@ import { useSetAtom } from 'jotai'
 
 import { breadcrumbsAtom } from '../atoms/breadcrumbs.atom'
 
-import type { Option } from '../interfaces/option.interface'
+import type { Option } from '../types/option.type'
 
 /**
  * Keeps the document breadcrumbs atom in sync with the current trail for the shell layout.

@@ -1,4 +1,4 @@
-import type { UiTableRow } from '../interfaces/uiTableRow.interface'
+import type { UiTableRow } from '../types/uiTableRow.type'
 
 /**
  * Mock user rows for the UI table showcase.

@@ -7,16 +7,13 @@ import { clsx } from 'clsx'
 import { MarkerClusterer } from '@googlemaps/markerclusterer'
 import { GoogleMap, useJsApiLoader } from '@react-google-maps/api'
 
-import type { MapInnerProps } from '../map.interface'
+import type { MapInnerProps } from '../map.type'
 import mapStyles from '../mapStyles.json'
 
 import s from '../Map.module.scss'
 
 const MAP_STYLES = mapStyles as google.maps.MapTypeStyle[]
-const DEFAULT_CENTER: google.maps.LatLngLiteral = {
-  lat: 50.4501,
-  lng: 30.5234
-}
+const DEFAULT_CENTER: google.maps.LatLngLiteral = { lat: 50.4501, lng: 30.5234 }
 
 const escapeHtml = (value: string): string =>
   value
@@ -75,10 +72,7 @@ export const MapInner = ({
           scaledSize: new google.maps.Size(36, 48),
           url: markerIconUrl
         },
-        position: {
-          lat: place.lat,
-          lng: place.lng
-        },
+        position: { lat: place.lat, lng: place.lng },
         title: place.title
       })
 
@@ -86,10 +80,7 @@ export const MapInner = ({
         infoWindow.setContent(
           `<div style="padding:8px 10px;font:14px/1.4 system-ui,sans-serif;max-width:220px">${escapeHtml(place.title)}</div>`
         )
-        infoWindow.open({
-          anchor: marker,
-          map: mapInstance
-        })
+        infoWindow.open({ anchor: marker, map: mapInstance })
       })
 
       return marker
@@ -131,10 +122,7 @@ export const MapInner = ({
   }, [isLoaded, mapInstance, markerIconUrl, places])
 
   const center: google.maps.LatLngLiteral = places.length
-    ? {
-        lat: places[0].lat,
-        lng: places[0].lng
-      }
+    ? { lat: places[0].lat, lng: places[0].lng }
     : DEFAULT_CENTER
 
   if (loadError) {

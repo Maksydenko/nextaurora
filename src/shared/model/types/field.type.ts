@@ -6,7 +6,7 @@ import type {
   RegisterOptions
 } from 'react-hook-form'
 
-import type { Option } from './option.interface'
+import type { Option } from './option.type'
 
 /**
  * Declarative field config for wrapping `react-hook-form` `Field` / inputs.

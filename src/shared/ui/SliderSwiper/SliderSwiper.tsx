@@ -12,7 +12,7 @@ import { Direction, type Option } from '@/shared/model'
 
 import { useBullets } from './useBullets'
 
-import type { Breakpoints } from './breakpoints.interface'
+import type { Breakpoints } from './breakpoints.type'
 import { SliderSwiperNav } from './parts'
 
 import s from './SliderSwiper.module.scss'
@@ -44,15 +44,9 @@ export const SliderSwiper = ({
   hash,
   initialSlide,
   isNav = true,
-  keyboard = {
-    pageUpDown: false
-  },
+  keyboard = { pageUpDown: false },
   loop,
-  pagination = {
-    clickable: true,
-    enabled: true,
-    type: 'bullets'
-  },
+  pagination = { clickable: true, enabled: true, type: 'bullets' },
   slides,
   slidesPerView,
   virtual,
@@ -113,12 +107,8 @@ export const SliderSwiper = ({
   const slideItems = slides.map(({ label, value }, i) => (
     <SwiperSlide
       key={label}
-      {...(hash && {
-        'data-hash': `${hash}${label}`
-      })}
-      {...(virtual && {
-        virtualIndex: i
-      })}
+      {...(hash && { 'data-hash': `${hash}${label}` })}
+      {...(virtual && { virtualIndex: i })}
     >
       {value}
     </SwiperSlide>

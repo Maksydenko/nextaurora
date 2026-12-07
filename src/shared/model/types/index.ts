@@ -1,3 +1,6 @@
+export * from './field.type'
 export * from './iconProps.type'
+export * from './option.type'
+export * from './pageProps.type'
 export * from './setState.type'
 export * from './valueOf.type'

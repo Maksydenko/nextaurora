@@ -1,6 +1,6 @@
 import type { SwiperProps } from 'swiper/react'
 
-import type { Breakpoint } from './breakpoints.interface'
+import type { Breakpoint } from './breakpoints.type'
 
 interface AddBreakpointDesktop {
   (
@@ -23,10 +23,7 @@ export const addBreakpointDesktop: AddBreakpointDesktop = (
   breakpoints
 ) => {
   const firstBreakpoint = breakpoints[0]
-  const newObject = {
-    isBreakpoint: true,
-    slides: firstBreakpoint.slides
-  }
+  const newObject = { isBreakpoint: true, slides: firstBreakpoint.slides }
   breakpoints.unshift(newObject)
 
   for (let i = 1; i < breakpoints.length; i++) {

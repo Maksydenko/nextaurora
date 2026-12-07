@@ -1,4 +1,4 @@
-import type { PaginationViewItem } from '../interfaces/paginationViewItem.interface'
+import type { PaginationViewItem } from '../types/paginationViewItem.type'
 
 const itemsCount = 120
 
