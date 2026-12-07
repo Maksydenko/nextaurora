@@ -18,11 +18,54 @@ Conventions for the frontend styling layer in the `front` source tree. This cove
 - Keep global styles and shared Sass setup only in **`application/styles`**.
 - Do not add global resets or global tag styling inside component module styles.
 
+## Host class stays unstyled
+
+Parents pass **`className`** to place a component in their layout. That class is merged onto the **host** element with the BEM block class. Component-owned styles on that same element fight the parent class, so keep the host free of declarations.
+
+- Merge the external class on the host only: **`className={clsx(s.block, className)}`**. The host is the public layout hook.
+- The **`.block`** rule stays empty of properties. It may exist only as the nesting parent for **`&__element`** rules.
+- Put the component's own layout and visuals on an inner element, and on further elements. That element does not have to be a dedicated wrapper. If the markup already has a fitting child, such as **`block__element`**, style that child.
+- Add an extra element only when no inner element is a natural home for those styles.
+- Every component that owns module styles keeps them off the host. A component with no module styles does not need an extra element.
+
+```scss
+.block {
+  // .block__element
+  &__element {
+    // own styles
+  }
+}
+```
+
+```tsx
+<div className={clsx(s.block, className)}>
+  <div className={s.block__element}>{children}</div>
+</div>
+```
+
 ## Naming inside module styles
 
 - Use one BEM-like pattern: **`block`**, **`&__element`**, **`&_modifier`**. Keep class tokens **lowerCamelCase**. The root **`block`** class should match the component filename stem.
 - When nesting uses **`&`** shorthand and the **full** class token does not appear on the selector line, put **`// .block__element`** immediately above **`&__element`** (that comment line: token only, no blank line before the rule). **Omit** that comment when the selector line already contains **`.block__element`** literally. Do **not** add prose, parentheses, or cross-references on the token-only comment line; put any extra context on a **separate** comment line **above** it.
 - When several **`&__element`** branches are **comma-grouped** into one rule block, put **one** token-only comment immediately above **each** branch’s **`&__…`** (same idea as the single-branch rule). **Example:** **`// .block__a`** / **`&__a,`** / **`// .block__b`** / **`&__b {`**. Do **not** put several full-class tokens in **one** comment line.
+
+## Generic wrapper element names
+
+When a component needs an inner wrapper and you do not know a fitting element name, take the first token from this order that is not already used in that component:
+
+1. **`body`**
+2. **`content`**
+3. **`box`**
+
+If **`body`**, **`content`**, and **`box`** are all already used, choose another name yourself.
+
+Use a specific token when the element's role is clear (for example **`header`**, **`list`**, **`media`**). This order is only the fallback for a wrapper you cannot name more precisely.
+
+```tsx
+<div className={clsx(s.block, className)}>
+  <div className={s.block__body}>{children}</div>
+</div>
+```
 
 ## Tokens and values
 
@@ -49,7 +92,7 @@ Conventions for the frontend styling layer in the `front` source tree. This cove
 
 ## Nesting and compound selectors
 
-- After **`&`**, do not keep **descendant** chains or other long compounds on **one line**; **split with nesting** under **`&`**. Prefer nested blocks over one long **`&`** chain when another class shares the selector line. When a nested selector **starts with a combinator**, omit a redundant leading **`&`**. For token-only comments, follow [Naming inside module styles](#naming-inside-module-styles). **One illustration:** **`+ .block__item`** nested under **`&__item`**, not **`& + &`** for the same entity.
+- After **`&`**, do not keep **descendant** chains or other long compounds on **one line**; **split with nesting** under **`&`**. Prefer nested blocks over one long **`&`** chain when another class shares the selector line. When a nested selector **starts with a combinator**, omit a redundant leading **`&`**. For token-only comments, follow [Naming inside module styles](#naming-inside-module-styles). **One illustration:** **`+ .block__element`** nested under **`&__element`**, not **`& + &`** for the same entity.
 
 ## Third-party overrides
 
@@ -60,3 +103,4 @@ Conventions for the frontend styling layer in the `front` source tree. This cove
 ## Stylelint hygiene
 
 - Run the package stylelint script after edits; committed code must pass with zero warnings if CI enforces it.
+- A **`stylelint-disable`**, **`stylelint-disable-next-line`**, or **`stylelint-disable-line`** needs a short comment that states why the check is turned off. Stylesheets have no TSDoc.

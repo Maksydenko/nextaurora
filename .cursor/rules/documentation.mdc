@@ -1,5 +1,5 @@
 ---
-description: TSDoc requirements for effects, custom hooks, and types in dedicated files (Next.js front)
+description: TSDoc requirements for effects, custom hooks, types, and lint or type suppressions (Next.js front)
 alwaysApply: true
 ---
 
@@ -17,7 +17,7 @@ Applies to the **frontend TypeScript/TSX source tree**. Comments for agents and 
 - **Role-suffixed modules**: any **`*.ts`** and **`*.tsx`** whose basename includes a **role suffix** per **`front/eslint.config.ts`** **`groups`**. Put TSDoc **on every exported** binding, **except** in **`*.enum.ts`** when the **`const`** map with **`as const`** is immediately followed by the matching **`export type Name = ValueOf<typeof Name>`** line. Then document **only** the **`const`**, put **no** TSDoc on the **`type`**, and leave **no** blank line between **`} as const`** and **`export type`**.
 - **`*.test.ts`**: one **file-level** TSDoc block at the top of the file is enough (what the suite covers); do not require TSDoc on every test case unless you want it for clarity.
 
-**`*.interface.ts`** and **`*.type.ts`** are role-suffixed; they are covered here and detailed in [Types in dedicated files](#types-in-dedicated-files).
+**`*.type.ts`** is role-suffixed; it is covered here and detailed in [Types in dedicated files](#types-in-dedicated-files).
 
 ## React effect hooks
 
@@ -39,12 +39,27 @@ For every **`use*` hook** exported from **its own module** (see [When TSDoc is m
 
 ## Types in dedicated files
 
-For files named **`*.interface.ts`** or **`*.type.ts`** (and only those, not **`*.enum.ts`** variant maps, atoms, or colocated `interface` inside a component file):
+For files named **`*.type.ts`** (and only those, not **`*.enum.ts`** variant maps, atoms, or a colocated `interface` or `type` inside a component file):
 
-- **`*.interface.ts`** versus **`*.type.ts`**: use **`*.interface.ts`** for object **`interface`**s; use **`*.type.ts`** for unions, inferred aliases, and other shapes an **`interface`** cannot express.
+- Put object shapes, unions, inferred aliases, and other dedicated type declarations in **`*.type.ts`** under a **`types`** folder.
 - Add a TSDoc block **above each exported `interface` or `type`**.
 - Use **any suitable TSDoc tags** (e.g. **`@remarks`** for invariants callers must know).
 - Keep the **summary line** concise; add tags only when they add information beyond the type's fields.
+
+## Lint and type suppressions
+
+When a check is turned off in **`*.ts`** or **`*.tsx`**, put a **multi-line** TSDoc block **immediately above** the suppression. The block states **why** the check is off. A restatement of the rule name is not enough.
+
+This applies to **`eslint-disable`**, **`eslint-disable-next-line`**, **`eslint-disable-line`**, **`@ts-expect-error`**, **`@ts-ignore`**, and **`@ts-nocheck`**. The same block is required inside a component file, including files that otherwise stay without TSDoc.
+
+```ts
+/**
+ * The library types this callback argument as `any`, and this call site cannot narrow it.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+```
+
+A stylesheet disable such as **`stylelint-disable`** has no TSDoc. Explain it with a short comment in the stylesheet, as in the style conventions.
 
 ## What this rule does not require
 

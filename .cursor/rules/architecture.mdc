@@ -25,7 +25,7 @@ alwaysApply: true
 
 - Primary screen UI lives in **`ui`** (top-level component file or folder when styles/parts are needed).
 - **`subpages`**: nested routes get a folder under **`ui/subpages/<kebab-case>/`** per URL segment; each extra URL segment adds another nested **`subpages`** folder.
-- **`model`** segment: slice-specific schemas, constants, utils, mocks, interfaces, grouped by **kind** (see [Grouping by kind inside segments](#grouping-by-kind-inside-segments)).
+- **`model`** segment: slice-specific schemas, constants, utils, mocks, types, grouped by **kind** (see [Grouping by kind inside segments](#grouping-by-kind-inside-segments)).
 
 ## `application` (name for the FSD "app" layer)
 

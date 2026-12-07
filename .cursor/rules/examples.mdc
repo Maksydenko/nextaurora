@@ -1,0 +1,30 @@
+---
+description: Abstract placeholders in Cursor rule examples, never real project blocks
+alwaysApply: true
+---
+
+# Rule examples
+
+When writing or editing files in **`.cursor/rules`**, illustrate a convention with an **abstract placeholder**. The example must stay valid if the product later adds, renames, or removes a screen, slice, or component.
+
+## Names
+
+- Call the sample component, class, or BEM block **`block`**. Use **`__element`** for the inner element. When an example needs several elements, name them **`__a`**, **`__b`**, and so on. When an example must show a wrapper, use a name from **Generic wrapper element names** in the style conventions instead of **`__element`**.
+- Call sample slices, routes, files, and bindings by role: **`slice`**, **`feature-name`**, **`Name`**, **`value`**, **`useName`**.
+- Leave real product names out of examples. Use the placeholders above for any block that exists or could exist in this repo.
+
+## Shape
+
+```scss
+.block {
+  // .block__element
+  &__element {
+  }
+}
+```
+
+```tsx
+<div className={clsx(s.block, className)}>
+  <div className={s.block__element}>{children}</div>
+</div>
+```

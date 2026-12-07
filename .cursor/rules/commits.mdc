@@ -1,0 +1,45 @@
+---
+description: Commit message shape for this repository (type and subject)
+alwaysApply: true
+---
+
+# Commit messages
+
+Write the message in **English**. Use one subject line and no body:
+
+```
+type: subject
+```
+
+## Type
+
+Use one type from the full [conventional-commit-types](https://github.com/commitizen/conventional-commit-types) set. That list is closed. Words such as hotfix, deps, or wip are not extra types.
+
+- **`feat`**: a new behavior.
+- **`fix`**: a correction of broken behavior.
+- **`docs`**: documentation or rule text only.
+- **`style`**: formatting only. The type does not mean visual styling. A change to layout or appearance is **`feat`** or **`fix`**.
+- **`refactor`**: a restructure that neither adds behavior nor fixes a bug.
+- **`perf`**: a change whose purpose is speed.
+- **`test`**: adding or correcting tests.
+- **`build`**: the build system or external dependencies.
+- **`ci`**: continuous integration configuration and scripts.
+- **`chore`**: maintenance that none of the types above covers.
+- **`revert`**: an undo of a previous commit. The subject says what is restored and why.
+
+## Subject
+
+- Start with an imperative verb, in lowercase. Do not end the subject with a period.
+- Say why the change exists. Name the what only as far as the why needs it.
+- Keep one concern in the subject. One change set gets one sentence.
+- Do not append a second change after a semicolon.
+
+## Examples
+
+```
+refactor: store dedicated shapes in type files so interface files are no longer a second home
+```
+
+```
+fix: keep the host class free of declarations so a parent className can place the block
+```

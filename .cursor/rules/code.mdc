@@ -48,6 +48,12 @@ Conventions for **module structure**, **naming**, **deferred loading** (bundle a
 - A **primary** role-suffix-free **`*.tsx`** (or a single primary component in **`.provider`**, **`.document`**, or **`.shell`**) exports **at most one** React component; extra UI goes to **`parts/`** or another module.
 - Do **not** define or export **custom hooks** in that same file; use **`hooks/`** or a colocated **`use*.ts`** file.
 
+## External `className` and an unstyled host
+
+- Accept **`className?: string`** and merge it onto the host only: **`className={clsx(s.block, className)}`**. Parents use that prop for placement.
+- Do **not** put the component's own styles on that host. Put them on an inner element. Use an existing child such as **`block__element`** when it already fits. When no child is a natural home for those styles, add an extra element. The CSS side of this rule is in the style conventions (**Host class stays unstyled**). When you do not know a fitting name for that wrapper, follow **Generic wrapper element names** in the style conventions: **`body`**, then **`content`**, then **`box`**, then a name you choose.
+- A component with no module styles does not need an extra element.
+
 ## Destructuring, object layout, and small callbacks
 
 - **When to destructure**: Destructure from an object or array only when the same property or element is used more than once; for a single read, keep direct member or index access.
@@ -104,7 +110,7 @@ For **`app/**/layout.tsx`** only, after ESLint-sorted **`import`s**, use this **
 
 ## Lint and console output
 
-- **No warnings** on committed code: ESLint (including **`--max-warnings 0`** when used in CI), TypeScript, and other configured checks must be clean. Do not ship suppressed issues without a tracked reason.
+- **No warnings** on committed code: ESLint (including **`--max-warnings 0`** when used in CI), TypeScript, and other configured checks must be clean. A suppression needs a TSDoc block immediately above it that states why the check is turned off. The full requirement is **Lint and type suppressions** in **`documentation.mdc`**.
 - **Exception**: short-lived **`console.log`** while debugging locally is allowed; remove it before merge.
 
 ## UI copy and message strings
