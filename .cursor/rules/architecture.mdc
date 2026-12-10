@@ -43,7 +43,7 @@ alwaysApply: true
 
 In **segments** that hold slice-local TypeScript (typically **`model`**, **`lib`**, **`config`**, see _Slices and segments_ above), group files by **kind** into subfolders, each with an **`index.ts`** barrel, even for a single file of that kind.
 
-**Kind** subfolder names and matching **role suffixes** on **`*.ts`** and **`*.tsx`** (the dot-segment before the final extension) are defined by **`front/eslint.config.ts`**, rule **`simple-import-sort/imports`** in **`groups`**. After the `@/` alias groups, **hooks** and **segment and role-suffix** pairings follow the patterns and order declared there; open the config instead of duplicating regex or lists in this document.
+**Kind** subfolder names and matching **role suffixes** on **`*.ts`** and **`*.tsx`** (the dot-segment before the final extension) are defined by **`eslint.config.ts`**, rule **`simple-import-sort/imports`** in **`groups`**. After the `@/` alias groups, **hooks** and **segment and role-suffix** pairings follow the patterns and order declared there; open the config instead of duplicating regex or lists in this document.
 
 Not in **`groups`** but used in this repo: **`*.test.ts`** for unit tests.
 

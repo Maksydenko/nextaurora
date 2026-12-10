@@ -7,11 +7,11 @@ alwaysApply: true
 
 Conventions for **module structure**, **naming**, **deferred loading** (bundle and runtime), **lint hygiene**, and **quality bars**, broader than "code style" alone. Applies to the **frontend TypeScript/TSX source tree**. Targets **new** and refactored modules; legacy may diverge until touched.
 
-**Imports, plugins, and every other lint rule** for that tree are defined only in **`front/eslint.config.ts`**; see **ESLint** below.
+**Imports, plugins, and every other lint rule** for that tree are defined only in **`eslint.config.ts`**; see **ESLint** below.
 
 ## ESLint
 
-- Treat **`front/eslint.config.ts`** as the **full** source of truth for the front tree: import **`groups`**, enabled plugins (**TSDoc** among them), and any other configured rules. Follow the **entire** config, not a hand-picked subset from these Cursor rules.
+- Treat **`eslint.config.ts`** as the **full** source of truth for the frontend source tree: import **`groups`**, enabled plugins (**TSDoc** among them), and any other configured rules. Follow the **entire** config, not a hand-picked subset from these Cursor rules.
 - If guidance here and ESLint disagree, **ESLint wins**; open or run the config instead of guessing from summaries.
 
 ## Closed sets of literals (no TypeScript `enum`)
@@ -22,7 +22,7 @@ Conventions for **module structure**, **naming**, **deferred loading** (bundle a
 ## Stem from the filename
 
 - Take the file basename **without** **`*.ts`** and **`*.tsx`**.
-- Remove the **trailing role segment** (dot-suffix before the extension). The full configured set lives in **`front/eslint.config.ts`** under **`groups`** (e.g. **`.const`**; see the config for the rest).
+- Remove the **trailing role segment** (dot-suffix before the extension). The full configured set lives in **`eslint.config.ts`** under **`groups`** (e.g. **`.const`**; see the config for the rest).
 - The result is the **stem**. The file's **primary** exported binding should use that stem (see casing below), not an unrelated name.
 
 **Mocks (`.mock.ts`)**: treat **`.mock`** like any other role suffix; strip it so the **primary export identifier** matches the stem. If the public name and stem would diverge, **rename the file** so they stay aligned.
@@ -91,7 +91,7 @@ Conventions for **module structure**, **naming**, **deferred loading** (bundle a
 
 ## Order inside a module
 
-1. **`import`s** (order as enforced by **`front/eslint.config.ts`**).
+1. **`import`s** (order as enforced by **`eslint.config.ts`**).
 2. **Non-exported** helpers and **non-exported** module-level constants ( **`SCREAMING_SNAKE`** literals here when they are fixed magic values lifted from logic).
 3. The **primary** **`interface`** (or **`type`** only if required) for the primary export (**`${ComponentName}Props`** for components) **immediately above** that export.
 4. **TSDoc** on the primary export **only where mandatory** by your project documentation policy (not on role-suffix-free UI **`*.tsx`** component exports by default).

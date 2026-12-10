@@ -5,11 +5,11 @@ alwaysApply: true
 
 # Frontend style conventions
 
-Conventions for the frontend styling layer in the `front` source tree. This covers SCSS Modules, global styles boundaries, naming, responsive rules, and stylelint hygiene.
+Conventions for the frontend styling layer. This covers SCSS Modules, global styles boundaries, naming, responsive rules, and stylelint hygiene.
 
 ## Source of truth
 
-- Treat **`front/.stylelintrc`** as the full source of truth for style linting rules.
+- Treat **`.stylelintrc`** as the full source of truth for style linting rules.
 - If this document and stylelint configuration disagree, **stylelint wins**.
 
 ## Style scope and structure
