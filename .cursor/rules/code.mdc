@@ -1,18 +1,12 @@
 ---
-description: Frontend TS/TSX conventions, naming versus file stem, module layout, deferred loading (dynamic and import()), no TS enum, zero lint warnings, DRY and KISS and YAGNI
-alwaysApply: true
+description: Code conventions for TypeScript and TSX source, covering naming, module layout, and quality bars
+globs: 'src/**/*.{ts,tsx}'
+alwaysApply: false
 ---
 
 # Frontend code conventions
 
 Conventions for **module structure**, **naming**, **deferred loading** (bundle and runtime), **lint hygiene**, and **quality bars**, broader than "code style" alone. Applies to the **frontend TypeScript/TSX source tree**. Targets **new** and refactored modules; legacy may diverge until touched.
-
-**Imports, plugins, and every other lint rule** for that tree are defined only in **`eslint.config.ts`**; see **ESLint** below.
-
-## ESLint
-
-- Treat **`eslint.config.ts`** as the **full** source of truth for the frontend source tree: import **`groups`**, enabled plugins (**TSDoc** among them), and any other configured rules. Follow the **entire** config, not a hand-picked subset from these Cursor rules.
-- If guidance here and ESLint disagree, **ESLint wins**; open or run the config instead of guessing from summaries.
 
 ## Closed sets of literals (no TypeScript `enum`)
 
@@ -22,37 +16,26 @@ Conventions for **module structure**, **naming**, **deferred loading** (bundle a
 ## Stem from the filename
 
 - Take the file basename **without** **`*.ts`** and **`*.tsx`**.
-- Remove the **trailing role segment** (dot-suffix before the extension). The full configured set lives in **`eslint.config.ts`** under **`groups`** (e.g. **`.const`**; see the config for the rest).
+- Remove the **trailing role segment** (dot-suffix before the extension). The full set is listed in the architecture rule (**Grouping by kind inside segments**).
 - The result is the **stem**. The file's **primary** exported binding should use that stem (see casing below), not an unrelated name.
 
 **Mocks (`.mock.ts`)**: treat **`.mock`** like any other role suffix; strip it so the **primary export identifier** matches the stem. If the public name and stem would diverge, **rename the file** so they stay aligned.
 
 ## Casing
 
-- **PascalCase**: exported **React components** only (including primary exports from **`.provider.tsx`**, **`.document.tsx`**, **`.shell.tsx`** when they are components). If the stem is already **PascalCase** (typical **role-suffix-free** **`*.tsx`**), the primary component name **equals the stem**. If the stem is **lowerCamelCase**, capitalize the first character for the component. If the public component name must include a fixed role word (**`Provider`**, **`Shell`**, **`Document`**, and similar), encode that word in the **basename before the role suffix** so stem and export stay consistent.
-- **lowerCamelCase**: primary **functions**, **object literals**, **atoms**, **schemas**, **mock data**, **`const` variant maps** (including **`*.enum.ts`**, not TS **`enum`**); identifier **equals the stem**. If the stem would be too generic after stripping the role suffix, **rename the file** so the stem is explicit.
+- **PascalCase**: exported **React components** only, plus **types**, **interfaces**, and **`const` variant maps**. In a **role-suffix-free** **`*.tsx`**, the primary component name **equals the stem**. A **`*.provider.tsx`**, **`*.document.tsx`**, or **`*.shell.tsx`** exports the capitalized stem plus the role word (**`name.provider.tsx`** exports **`NameProvider`**, **`name.shell.tsx`** exports **`NameShell`**).
+- **lowerCamelCase**: primary **functions**, **object literals**, **atoms**, **schemas**, **mock data**; identifier **equals the stem**. If the stem would be too generic after stripping the role suffix, **rename the file** so the stem is explicit.
+- **Variant maps** (**`*.enum.ts`**, not TS **`enum`**): the **`const`** map and its **`type`** alias share one **PascalCase** name, which is the capitalized stem. This is the name in code only: the filename stays **lowerCamelCase** (**`name.enum.ts`** exports **`Name`**). A module may add related maps.
 - **`SCREAMING_SNAKE_CASE`**: only for **non-exported** module-level constants that sit **next to** the primary component/function (same file scope, "peer" literals). Do not export `SCREAMING_SNAKE` bindings from `*.ts` and `*.tsx` as the public API.
 
 ## Interfaces and types (naming)
 
 - Do **not** use **`interface`** or **`type`** name prefixes (e.g. no **`IUser`**) on exported or internal shapes; use **PascalCase** descriptive names only.
 - Prefer **`interface`** over **`type`** for object shapes (including component **`Props`**). Use **`type`** only when an **`interface`** cannot express it (e.g. a **union** of literals).
-- For the **primary React component** in a module, its props shape must be named **`${ComponentName}Props`** (component **PascalCase** name plus suffix **`Props`**), declared as **`interface`** when possible, placed **immediately above** that component.
 
 ## Function and boolean naming
 
 - **Functions**: **lowerCamelCase**, verb plus subject. **Booleans**: same casing with **`is`**, **`has`**, **`can`**, and similar (e.g. **`isOpen`**).
-
-## One component per file; no hooks in component modules
-
-- A **primary** role-suffix-free **`*.tsx`** (or a single primary component in **`.provider`**, **`.document`**, or **`.shell`**) exports **at most one** React component; extra UI goes to **`parts/`** or another module.
-- Do **not** define or export **custom hooks** in that same file; use **`hooks/`** or a colocated **`use*.ts`** file.
-
-## External `className` and an unstyled host
-
-- Accept **`className?: string`** and merge it onto the host only: **`className={clsx(s.block, className)}`**. Parents use that prop for placement.
-- Do **not** put the component's own styles on that host. Put them on an inner element. Use an existing child such as **`block__element`** when it already fits. When no child is a natural home for those styles, add an extra element. The CSS side of this rule is in the style conventions (**Host class stays unstyled**). When you do not know a fitting name for that wrapper, follow **Generic wrapper element names** in the style conventions: **`body`**, then **`content`**, then **`box`**, then a name you choose.
-- A component with no module styles does not need an extra element.
 
 ## Destructuring, object layout, and small callbacks
 
@@ -61,24 +44,42 @@ Conventions for **module structure**, **naming**, **deferred loading** (bundle a
 - **Refs**: Do not destructure `current`; assign a named local binding from the ref value. For DOM-node refs, use the `Element` suffix for that local binding.
 - **Arrays**: Prefer array destructuring (`[]`) when it improves clarity and does not create unused bindings; otherwise use indexing or a small intermediate.
 - **`void` calls**: do not **`return`** a **`void`** call from a **`void`** handler; call it as its own statement.
-- **Object literals in code**: Object literals with multiple properties (or long values) must be formatted multiline, one property per line.
-- **Component props**: Destructure named props in the function signature when possible; for remaining props always use `...rest`.
-- **Short callback parameters**: In short inline callbacks, prefer conventional concise parameter names over verbose names when the meaning is obvious from context.
 
-## Conditional JSX
+## Function parameter abbreviations
 
-- Prefer **`condition && <Node />`** over **`condition ? <Node /> : null`** when the falsy branch is empty. Ensure the left-hand side is a **boolean** or an explicit comparison so numeric zero or an empty string do not render by accident.
+Use the short form for **function parameters**: named functions, callbacks, and handlers. Also use it for the **`catch`** binding.
+
+| Full name                         | Short form                |
+| --------------------------------- | ------------------------- |
+| **`accumulator`**                 | **`acc`**                 |
+| **`argument`**, **`arguments`**   | **`arg`**, **`args`**     |
+| **`callback`**                    | **`cb`**                  |
+| **`context`**                     | **`ctx`**                 |
+| **`current`**                     | **`curr`**                |
+| **`element`**, **`elements`**     | **`el`**, **`els`**       |
+| **`error`**                       | **`err`**                 |
+| **`event`**                       | **`e`**                   |
+| **`index`**                       | **`i`**                   |
+| **`options`**                     | **`opts`**                |
+| **`parameter`**, **`parameters`** | **`param`**, **`params`** |
+| **`previous`**                    | **`prev`**                |
+| **`request`**                     | **`req`**                 |
+| **`response`**                    | **`res`**                 |
+
+- The table is **closed**. Write any other name in full (**`value`**, **`item`**, **`row`**, **`breakpoint`**).
+- **`e`** means an event only. An error is always **`err`**.
+- When two parameters would get the same name, keep them distinct: **`i`** then **`j`** for nested indexes, or a qualified name such as **`parseErr`**.
+- A qualified name keeps its full words, apart from the qualifiers **`prev`** and **`curr`**: **`prevValue`**, **`currIndex`**.
+- Do **not** apply the table to variables, **`Props`** and other interface fields, object keys, destructured property names, type names, or names that a library API requires.
+
+## Conditions
+
 - For **`.length`** checks, prefer **`.length > 0`** over **`!!...length`**.
 - For conditional selection, the **most preferred** form is **dispatch by object/function map** across all alternatives (`?:`, `if/else`, and `switch`) whenever a map can express the same behavior clearly. Preferred pattern: **`{ a: onA, b: onB }[key]`**.
 
 ## Guard clauses (early return)
 
-- Prefer **early return** to reduce nesting depth in functions and handlers: instead of wrapping the main path in **`if (condition) { ... }`**, invert the check with a guard clause (**`if (!condition) return`**) and keep the main logic at the base indentation level.
-
-## Deferred UI (`next/dynamic`)
-
-- When the user **only sees** a component after an action or the block is **heavy**, load it with **`next/dynamic`** and **`import()`**, mapping a **named** export to **default** when needed. Use **`{ ssr: false }`** only when the module cannot run on the server (client-only APIs or libs). Add a **`loading`** fallback or **`Suspense`** where it helps perceived performance.
-- Do **not** wrap trivial presentational pieces by default; reserve **`dynamic`** for real bundle or SSR wins (**YAGNI**).
+- Prefer **early return** to reduce nesting depth in functions and handlers: instead of wrapping the main path in **`if (condition) { ... }`**, invert the check with a guard clause (**`if (!condition) { return }`**) and keep the main logic at the base indentation level.
 
 ## Deferred dependencies (`import()`)
 
@@ -91,22 +92,11 @@ Conventions for **module structure**, **naming**, **deferred loading** (bundle a
 
 ## Order inside a module
 
-1. **`import`s** (order as enforced by **`eslint.config.ts`**).
+1. **`import`s**.
 2. **Non-exported** helpers and **non-exported** module-level constants ( **`SCREAMING_SNAKE`** literals here when they are fixed magic values lifted from logic).
 3. The **primary** **`interface`** (or **`type`** only if required) for the primary export (**`${ComponentName}Props`** for components) **immediately above** that export.
 4. **TSDoc** on the primary export **only where mandatory** by your project documentation policy (not on role-suffix-free UI **`*.tsx`** component exports by default).
 5. The **primary export**, then any rare secondary exports (prefer splitting instead).
-
-## Next.js `app/**/layout.tsx` module order
-
-For **`app/**/layout.tsx`** only, after ESLint-sorted **`import`s**, use this **top-to-bottom\*\* order (omit what the file does not define):
-
-1. **Segment static config** (when present): **`dynamic`**, **`dynamicParams`**, **`revalidate`**, **`fetchCache`**, **`runtime`**, **`preferredRegion`**, **`maxDuration`**, and similar **`export const`** route options from Next; when several appear in one file, keep this relative order.
-2. **Route generators** (when present): **`generateStaticParams`**, **`generateMetadata`**, and other **`generate*`** exports the segment needs.
-3. **Metadata API** (when present): **`metadata`**, **`viewport`**, and other related **`export const`** values typed from **`next`**.
-4. **Colocated `interface`** or **`type`** used only by the exports above; place each **immediately above** the export it belongs to.
-5. **Layout props** shape (**`interface`** when possible) for the default layout component.
-6. **Layout component** (implementation), then **`export default`**.
 
 ## Lint and console output
 

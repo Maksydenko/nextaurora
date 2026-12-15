@@ -1,6 +1,7 @@
 ---
-description: TSDoc requirements for effects, custom hooks, types, and lint or type suppressions (Next.js frontend)
-alwaysApply: true
+description: TSDoc requirements for TypeScript and TSX source
+globs: 'src/**/*.{ts,tsx}'
+alwaysApply: false
 ---
 
 # Documentation (TSDoc)
@@ -13,8 +14,8 @@ Applies to the **frontend TypeScript/TSX source tree**. Comments for agents and 
 
 ## When TSDoc is mandatory
 
-- **Hook modules**: any **`*.ts`** and **`*.tsx`** whose basename is **`use` + PascalCase** (often one hook per file under **`hooks/`** or colocated). Put a TSDoc block **on each exported hook**, immediately above the **`export const`** or **`export function`** line that declares the hook (name must start with **`use`**). See [Custom hooks](#custom-hooks).
-- **Role-suffixed modules**: any **`*.ts`** and **`*.tsx`** whose basename includes a **role suffix** per **`eslint.config.ts`** **`groups`**. Put TSDoc **on every exported** binding, **except** in **`*.enum.ts`** when the **`const`** map with **`as const`** is immediately followed by the matching **`export type Name = ValueOf<typeof Name>`** line. Then document **only** the **`const`**, put **no** TSDoc on the **`type`**, and leave **no** blank line between **`} as const`** and **`export type`**.
+- **Hook modules**: any **`*.ts`** and **`*.tsx`** whose basename is **`use` + PascalCase** (often one hook per file under **`hooks/`** or colocated). Put a TSDoc block **on each exported hook**, immediately above the **`export const`** line that declares the hook (name must start with **`use`**). See [Custom hooks](#custom-hooks).
+- **Role-suffixed modules**: any **`*.ts`** and **`*.tsx`** whose basename includes a **role suffix** from the architecture rule (**Grouping by kind inside segments**). Put TSDoc **on every exported** binding, **except** in **`*.enum.ts`** when the **`const`** map with **`as const`** is immediately followed by the matching **`export type Name = ValueOf<typeof Name>`** line. Then document **only** the **`const`**, put **no** TSDoc on the **`type`**, and leave **no** blank line between **`} as const`** and **`export type`**.
 - **`*.test.ts`**: one **file-level** TSDoc block at the top of the file is enough (what the suite covers); do not require TSDoc on every test case unless you want it for clarity.
 
 **`*.type.ts`** is role-suffixed; it is covered here and detailed in [Types in dedicated files](#types-in-dedicated-files).
@@ -33,7 +34,7 @@ The block should state **why** the effect runs; add **`@remarks`** when cleanup 
 
 For every **`use*` hook** exported from **its own module** (see [When TSDoc is mandatory](#when-tsdoc-is-mandatory)):
 
-- Place the TSDoc block **immediately above** the exported hook (`export const useHook` or `export function useHook`).
+- Place the TSDoc block **immediately above** the exported hook (`export const useHook`).
 - Use **any TSDoc tags that fit** (e.g. **`@remarks`** when SSR and client differ), not only **`@param`** and **`@returns`**.
 - If the hook only wraps effects, still document the **hook's public contract**; effect-level blocks above `useEffect`, `useLayoutEffect`, and `useInsertionEffect` remain **mandatory** per the previous section.
 
@@ -63,7 +64,7 @@ A stylesheet disable such as **`stylelint-disable`** has no TSDoc. Explain it wi
 
 ## What this rule does not require
 
-- In **role-suffix-free** **`*.tsx`** component modules (typical **`ui`** folders), do **not** add documentation comments by default on the **primary component export** or on **peer top-level declarations** in that module (colocated **`interface`** or **`type`** for **`${ComponentName}Props`**, constants, helpers). Add docs only when a non-obvious constraint must be explained.
+- Role-suffix-free **`*.tsx`** component modules stay without TSDoc by default; the exception is in the TSX conventions (**Documentation in component modules**).
 
 ## Consistency
 

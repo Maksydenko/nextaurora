@@ -1,5 +1,5 @@
 ---
-description: FSD-inspired architecture for Next.js (layers, segments, naming, file suffixes)
+description: Feature-Sliced Design layout for the Next.js source tree, covering layers, slices, segments, and file naming
 alwaysApply: true
 ---
 
@@ -43,9 +43,28 @@ alwaysApply: true
 
 In **segments** that hold slice-local TypeScript (typically **`model`**, **`lib`**, **`config`**, see _Slices and segments_ above), group files by **kind** into subfolders, each with an **`index.ts`** barrel, even for a single file of that kind.
 
-**Kind** subfolder names and matching **role suffixes** on **`*.ts`** and **`*.tsx`** (the dot-segment before the final extension) are defined by **`eslint.config.ts`**, rule **`simple-import-sort/imports`** in **`groups`**. After the `@/` alias groups, **hooks** and **segment and role-suffix** pairings follow the patterns and order declared there; open the config instead of duplicating regex or lists in this document.
+**Kind** subfolders and the matching **role suffix** on **`*.ts`** and **`*.tsx`** (the dot-segment before the final extension):
 
-Not in **`groups`** but used in this repo: **`*.test.ts`** for unit tests.
+| Folder          | Role suffix                              |
+| --------------- | ---------------------------------------- |
+| **`enums`**     | **`.enum`**                              |
+| **`types`**     | **`.type`**                              |
+| **`constants`** | **`.const`**                             |
+| **`configs`**   | **`.config`**                            |
+| **`schemas`**   | **`.schema`**                            |
+| **`mocks`**     | **`.mock`**                              |
+| **`data`**      | **`.data`**                              |
+| **`utils`**     | **`.util`**                              |
+| **`services`**  | **`.service`**                           |
+| **`stores`**    | **`.store`**                             |
+| **`atoms`**     | **`.atom`**                              |
+| **`contexts`**  | **`.context`**                           |
+| **`providers`** | **`.provider`**                          |
+| **`documents`** | **`.document`**                          |
+| **`shells`**    | **`.shell`**                             |
+| **`hooks`**     | none, the file is **`use` + PascalCase** |
+
+Unit tests use **`*.test.ts`**.
 
 ## File naming: sub-extensions
 
@@ -61,7 +80,7 @@ Not in **`groups`** but used in this repo: **`*.test.ts`** for unit tests.
 
 ## Next.js routes vs `views`
 
-- **`app/**/page`** (**`\*.tsx`**): keep the file thin (locale, metadata, framework setup), then render screen UI imported from the **`views`\*\* barrel (named or default export).
+- **`app/**/page.tsx`**: keep the file thin (locale, metadata, framework setup), then render screen UI imported from the **`views`\*\* barrel (named or default export).
 - **Shared page prop types** and cross-route types: **`shared/model`** (or your shared types layer), not **`application`**.
 
 ## Cross-cutting notes
