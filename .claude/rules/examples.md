@@ -1,8 +1,6 @@
 ---
 paths:
-  - 'CLAUDE.md'
-  - '.claude/rules/**/*.md'
-  - '.claude/skills/**/SKILL.md'
+  - '.claude/**/*.md'
 ---
 
 # Rule examples
