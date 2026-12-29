@@ -5,6 +5,7 @@
   "objectWrap": "collapse",
   "semi": false,
   "singleQuote": true,
+  "sortPackageJson": { "sortScripts": true },
   "printWidth": 80,
   "tabWidth": 2,
   "trailingComma": "none",
