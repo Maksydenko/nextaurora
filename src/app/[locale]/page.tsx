@@ -8,6 +8,9 @@ import { Translation } from '@/shared/config'
 import { generateMetaTitle } from '@/shared/lib'
 import type { PageProps, Params } from '@/shared/model'
 
+/**
+ * Sets the document title of the home page.
+ */
 export const generateMetadata = async ({
   params
 }: PageProps): Promise<{ title: string }> => {

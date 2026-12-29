@@ -12,6 +12,9 @@ interface RenderWithIntlOptions extends Omit<RenderOptions, 'wrapper'> {
   messages?: DeepPartial<Messages>
 }
 
+/**
+ * Renders UI with the supplied translations, using the default locale unless overridden.
+ */
 export const renderWithIntl = (
   ui: ReactNode,
   {

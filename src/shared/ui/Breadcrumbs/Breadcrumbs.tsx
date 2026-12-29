@@ -11,6 +11,10 @@ import { Link } from '@/i18n/navigation'
 
 import s from './Breadcrumbs.module.scss'
 
+/**
+ * Props for `Breadcrumbs`. The last item is rendered as the current page,
+ * without a link.
+ */
 export interface BreadcrumbsProps {
   breadcrumbs: Option[]
   className?: string

@@ -10,6 +10,10 @@ import { Breadcrumbs } from '../Breadcrumbs/Breadcrumbs'
 
 import s from './ShellView.module.scss'
 
+/**
+ * Props for `ShellView`. `breadcrumbs` are also synced to the shared
+ * breadcrumbs atom.
+ */
 export interface ShellViewProps {
   breadcrumbs: Option[]
   children: ReactNode

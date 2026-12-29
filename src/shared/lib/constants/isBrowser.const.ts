@@ -1,4 +1,4 @@
 /**
  * `true` when code runs in a browser bundle (has `window`).
  */
-export const isBrowser = typeof window !== 'undefined'
+export const IS_BROWSER = typeof window !== 'undefined'

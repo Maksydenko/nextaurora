@@ -44,7 +44,7 @@ export const Input = <T extends FieldValues>({
   const { onBlur: handleBlur, ...restRegister } = register(name, options)
 
   const error = errors[name]
-  const disabled = options?.disabled
+  const isDisabled = options?.disabled
 
   const Tag = type === 'textarea' ? 'textarea' : 'input'
   const nativeType = Tag === 'input' ? (type ?? 'text') : undefined
@@ -56,7 +56,7 @@ export const Input = <T extends FieldValues>({
       aria-required={Boolean(required ?? options?.required)}
       autoComplete={name}
       className={className}
-      disabled={disabled}
+      disabled={isDisabled}
       id={name}
       maxLength={maxLength}
       placeholder={placeholder}

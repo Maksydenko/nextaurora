@@ -7,12 +7,18 @@ import type { PageProps } from '@/shared/model'
 
 import { routing } from '@/i18n/routing'
 
+/**
+ * Returns 404 for locales not listed in `generateStaticParams`.
+ */
 export const dynamicParams = false
 
 interface GenerateStaticParamsReturn {
   locale: Locale
 }
 
+/**
+ * Prerenders every locale supported by the routing config.
+ */
 export const generateStaticParams = (): GenerateStaticParamsReturn[] =>
   routing.locales.map(locale => ({ locale }))
 

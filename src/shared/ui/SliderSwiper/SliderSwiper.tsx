@@ -3,10 +3,13 @@
 import { type JSX, type ReactNode, useEffect, useRef } from 'react'
 
 import { clsx } from 'clsx'
-// import Swiper core and required modules
 import { A11y, Keyboard, Navigation, Pagination, Virtual } from 'swiper/modules'
-// Import Swiper React components
-import { Swiper, type SwiperProps, SwiperSlide } from 'swiper/react'
+import {
+  Swiper,
+  type SwiperProps,
+  type SwiperRef,
+  SwiperSlide
+} from 'swiper/react'
 
 import { Direction, type Option } from '@/shared/model'
 
@@ -17,11 +20,14 @@ import { SliderSwiperNav } from './parts'
 
 import s from './SliderSwiper.module.scss'
 
-// Import Swiper styles
 import 'swiper/scss'
 import 'swiper/scss/pagination'
 import 'swiper/scss/virtual'
 
+/**
+ * Props for `SliderSwiper`. Slide labels must be unique, and `hash` is the
+ * prefix added to them in `data-hash`.
+ */
 export interface SliderSwiperProps extends SwiperProps {
   breakpoints?: Breakpoints
   direction?: SwiperProps['direction']
@@ -52,8 +58,7 @@ export const SliderSwiper = ({
   virtual,
   ...rest
 }: SliderSwiperProps): JSX.Element => {
-  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
-  const swiperRef = useRef<any>(null)
+  const swiperRef = useRef<SwiperRef>(null)
 
   const { length: slidesLength } = slides
 
@@ -74,13 +79,13 @@ export const SliderSwiper = ({
    * @remarks Runs once after Swiper mounts; depends on `swiperRef` being populated by the instance.
    */
   useEffect(() => {
-    const swiperElement = swiperRef?.current
+    const swiper = swiperRef.current?.swiper
 
-    if (!swiperElement?.swiper) {
+    if (!swiper) {
       return
     }
 
-    swiperElement.querySelectorAll('*').forEach((el: Element) => {
+    swiper.el.querySelectorAll('*').forEach(el => {
       el.setAttribute('tabIndex', '-1')
     })
   }, [])
@@ -91,7 +96,7 @@ export const SliderSwiper = ({
    * @remarks No-ops if the autoplay controller is not present on the instance.
    */
   useEffect(() => {
-    const swiperAutoplay = swiperRef?.current.swiper.autoplay
+    const swiperAutoplay = swiperRef.current?.swiper.autoplay
 
     if (!swiperAutoplay) {
       return

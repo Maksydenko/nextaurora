@@ -14,9 +14,9 @@ const importMessages = async (
   const messages: AbstractIntlMessages = {}
 
   for (const translation of translations) {
-    const file = await import(
+    const file = (await import(
       `@/application/translations/${locale}/${translation}.json`
-    )
+    )) as { default: AbstractIntlMessages }
 
     Object.assign(messages, file.default)
   }
@@ -24,13 +24,21 @@ const importMessages = async (
   return messages
 }
 
+/**
+ * Loads the messages for the requested locale, falling back to the default
+ * locale when the requested one is not supported.
+ */
 const requestConfig = getRequestConfig(async ({ requestLocale }) => {
   const { defaultLocale, locales } = routing
 
-  // Typically corresponds to the `[locale]` segment
+  /**
+   * Typically corresponds to the `[locale]` segment.
+   */
   const requested = await requestLocale
 
-  // Ensure that a valid `locale` is used
+  /**
+   * Ensures that a valid `locale` is used.
+   */
   const locale = hasLocale(locales, requested) ? requested : defaultLocale
 
   const messages = await importMessages(TRANSLATIONS, locale)

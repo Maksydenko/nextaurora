@@ -12,6 +12,9 @@ import { Breadcrumbs } from '../Breadcrumbs/Breadcrumbs'
 
 import s from './IndexOverview.module.scss'
 
+/**
+ * Props for `IndexOverview`. The value of each `links` item is used as its URL.
+ */
 export interface IndexOverviewProps {
   breadcrumbs: Option[]
   className?: string

@@ -32,12 +32,19 @@ const CHART_AREA_GRADIENT_STOPS = [
   { offset: '100%', stopOpacity: 0 }
 ] as const
 
+/**
+ * A point on the chart. `name` is its X-axis label, `additional` is the value
+ * of the optional second line.
+ */
 export interface LineChartDatum {
   additional?: number
   main: number
   name: string
 }
 
+/**
+ * Props for `LineChart`. `data` must contain at least one point.
+ */
 export interface LineChartProps extends Omit<
   ResponsiveContainerProps,
   'children'

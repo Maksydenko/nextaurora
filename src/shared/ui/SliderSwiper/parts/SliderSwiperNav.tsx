@@ -1,6 +1,6 @@
 import {
   type JSX,
-  type MutableRefObject,
+  type RefObject,
   useCallback,
   useEffect,
   useState
@@ -19,7 +19,7 @@ interface SliderSwiperNavProps {
   initialSlide: SwiperProps['initialSlide']
   loop: SwiperProps['loop']
   slidesLength: number
-  swiperRef: MutableRefObject<SwiperRef>
+  swiperRef: RefObject<null | SwiperRef>
 }
 
 export const SliderSwiperNav = ({

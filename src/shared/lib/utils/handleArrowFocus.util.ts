@@ -35,13 +35,13 @@ export const handleArrowFocus = ({
 
   event.preventDefault()
 
-  const movePrev = isRtl ? isNextKey : isPrevKey
-  const moveNext = isRtl ? isPrevKey : isNextKey
+  const shouldMovePrev = isRtl ? isNextKey : isPrevKey
+  const shouldMoveNext = isRtl ? isPrevKey : isNextKey
 
   const allFocusable = Array.from(
     document.querySelectorAll<HTMLElement>(selector)
   )
-  const currentIndex = allFocusable.indexOf(currentTarget as HTMLElement)
+  const currentIndex = allFocusable.indexOf(currentTarget)
 
   if (currentIndex === -1) {
     return
@@ -49,7 +49,7 @@ export const handleArrowFocus = ({
 
   let nextIndex = -1
 
-  if (movePrev) {
+  if (shouldMovePrev) {
     if (currentIndex > 0) {
       nextIndex = currentIndex - 1
     } else if (isLoop) {
@@ -57,7 +57,7 @@ export const handleArrowFocus = ({
     }
   }
 
-  if (moveNext) {
+  if (shouldMoveNext) {
     if (currentIndex < allFocusable.length - 1) {
       nextIndex = currentIndex + 1
     } else if (isLoop) {
