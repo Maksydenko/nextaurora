@@ -17,8 +17,7 @@
     "test": "jest",
     "validate": "bun lint && bun stylelint && bun typecheck",
     "knip": "knip",
-    "doctor": "bunx -y react-doctor@latest .",
-    "generate": "plop"
+    "doctor": "bunx -y react-doctor@latest ."
   },
   "dependencies": {
     "@googlemaps/markerclusterer": "^2.6.2",
@@ -81,7 +80,6 @@
     "jest-environment-jsdom": "29.7.0",
     "jiti": "^2.7.0",
     "knip": "^5.85.0",
-    "plop": "^4.0.1",
     "postcss": "^8.5.6",
     "prettier": "^3.6.2",
     "sass": "^1.89.2",
