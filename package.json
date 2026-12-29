@@ -4,20 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint . --max-warnings 0",
-    "lint:fix": "eslint . --fix",
-    "stylelint": "stylelint \"**/*.{css,scss}\"",
-    "stylelint:fix": "stylelint \"**/*.{css,scss}\" --fix",
+    "dev": "next dev",
+    "doctor": "bunx -y react-doctor@latest .",
     "format": "oxfmt --check .",
     "format:fix": "oxfmt --write .",
-    "typecheck": "tsc --noEmit",
-    "test": "jest",
-    "validate": "bun lint && bun stylelint && bun typecheck",
     "knip": "knip",
-    "doctor": "bunx -y react-doctor@latest ."
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "prepare": "husky",
+    "start": "next start",
+    "stylelint": "stylelint \"**/*.scss\" --max-warnings 0",
+    "stylelint:fix": "stylelint \"**/*.scss\" --fix",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "validate": "bun run format && bun run lint && bun run stylelint && bun run typecheck && bun run test"
   },
   "dependencies": {
     "@googlemaps/markerclusterer": "^2.6.2",
@@ -53,12 +54,14 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/js": "9.39.4",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@tanstack/eslint-plugin-query": "^5.91.5",
     "@tanstack/react-query-devtools": "^5.91.3",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
+    "@types/eslint-plugin-jsx-a11y": "^6.10.1",
     "@types/jest": "29.5.14",
     "@types/luxon": "^3.7.1",
     "@types/node": "^25.5.0",
@@ -67,7 +70,10 @@
     "babel-jest": "29.7.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "9.39.4",
-    "eslint-config-next": "^15.4.1",
+    "eslint-config-next": "^16.2.2",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-boundaries": "7.4.5",
+    "eslint-plugin-jsdoc": "65.8.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-perfectionist": "^4.15.0",
     "eslint-plugin-react": "^7.37.5",
@@ -87,7 +93,9 @@
     "stylelint-color-format": "^1.1.0",
     "stylelint-config-recess-order": "^7.1.0",
     "stylelint-config-recommended-scss": "^15.0.1",
-    "typescript": "^5.9.3"
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
   },
   "engines": {
     "node": "24.x"
