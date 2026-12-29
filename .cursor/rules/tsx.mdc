@@ -1,47 +1,34 @@
 ---
-description: Conventions for React component modules in TSX files
+description: React components, props, markup and deferred UI
 globs: '**/*.tsx'
 alwaysApply: false
 ---
 
-# Frontend TSX conventions
+# React components
 
-Conventions that apply only to **`*.tsx`** modules: React components, their props, markup, and Next.js route files. General naming, module order, and lint rules stay in the code conventions.
+- Prefer arrow functions for components.
+- Define at most one component per file, exported or not, regardless of role. Move additional UI to parts or separate modules.
+- Prefer Server Components. Keep `'use client'` at the smallest practical interactive boundary.
 
-## One component per file; no hooks in component modules
+## Props
 
-- A **primary** role-suffix-free **`*.tsx`** (or a single primary component in **`.provider`**, **`.document`**, or **`.shell`**) exports **at most one** React component; extra UI goes to **`parts/`** or another module.
-- Do **not** define or export **custom hooks** in that same file; use **`hooks/`** or a colocated **`use*.ts`** file.
+- Name the component's props `${ComponentName}Props`.
+- Destructure all named props in the signature.
+- Collect forwarded props with `...rest`.
 
-## Component props
+## Markup
 
-- For the **primary React component** in a module, its props shape must be named **`${ComponentName}Props`** (component **PascalCase** name plus suffix **`Props`**), declared as **`interface`** when possible, placed **immediately above** that component.
-- Destructure named props in the function signature when possible; when other props must be forwarded, collect them with `...rest`.
-
-## External `className` and an unstyled host
-
-- Accept **`className?: string`** and merge it onto the host only: **`className={clsx(s.block, className)}`**. Parents use that prop for placement.
-- Do **not** put the component's own styles on that host. Put them on an inner element. Use an existing child such as **`block__element`** when it already fits. When no child is a natural home for those styles, add an extra element. The stylesheet side of this rule is in the style conventions (**Host class stays unstyled**).
-- A component with no module styles does not need an extra element.
-- Prefer module classes and class composition over inline **`style`** props.
-
-```tsx
-<div className={clsx(s.block, className)}>
-  <div className={s.block__element}>{children}</div>
-</div>
-```
+- Always specify `type` on native buttons.
+- Use stable keys for lists. Avoid array indexes as keys.
+- Use the full component name in lowerCamelCase for the host class (`BlockShell` → `s.blockShell`).
+- Accept `className?: string` for parent placement. Merge it only on the host with `clsx(s.block, className)`.
+- Reserve the host for parent placement. Apply the component's own layout and visual styles to a suitable existing child. If none exists, add an inner wrapper. Skip the wrapper when the component needs no styles of its own.
+- Prefer module classes and composition over inline styles.
+- Prefer `condition && <Node />` for an empty fallback. Use a boolean or explicit comparison on the left.
 
 ## Generic wrapper element names
 
-When a component needs an inner wrapper and you do not know a fitting element name, take the first token from this order that is not already used in that component:
-
-1. **`body`**
-2. **`content`**
-3. **`box`**
-
-If **`body`**, **`content`**, and **`box`** are all already used, choose another name yourself.
-
-Use a specific token when the element's role is clear (for example **`header`**, **`list`**, **`footer`**). This order is only the fallback for a wrapper you cannot name more precisely.
+Prefer role-specific names. Otherwise use the first available name in this order: `body`, `content`, `box`.
 
 ```tsx
 <div className={clsx(s.block, className)}>
@@ -49,27 +36,7 @@ Use a specific token when the element's role is clear (for example **`header`**,
 </div>
 ```
 
-## Conditional JSX
+## Deferred UI
 
-- Prefer **`condition && <Node />`** over **`condition ? <Node /> : null`** when the falsy branch is empty. Ensure the left-hand side is a **boolean** or an explicit comparison so numeric zero or an empty string do not render by accident.
-
-## Deferred UI (`next/dynamic`)
-
-- When the user **only sees** a component after an action or the block is **heavy**, load it with **`next/dynamic`** and **`import()`**, mapping a **named** export to **default** when needed. Use **`{ ssr: false }`** only when the module cannot run on the server (client-only APIs or libs). Add a **`loading`** fallback or **`Suspense`** where it helps perceived performance.
-- Do **not** wrap trivial presentational pieces by default; reserve **`dynamic`** for real bundle or SSR wins (**YAGNI**).
-
-## Next.js `app/**/layout.tsx` module order
-
-For **`app/**/layout.tsx`** only, after the **`import`s**, use this **top-to-bottom\*\* order (omit what the file does not define):
-
-1. **Segment static config** (when present): **`dynamic`**, **`dynamicParams`**, **`revalidate`**, **`fetchCache`**, **`runtime`**, **`preferredRegion`**, **`maxDuration`**, and similar **`export const`** route options from Next; when several appear in one file, keep this relative order.
-2. **Route generators** (when present): **`generateStaticParams`**, **`generateMetadata`**, and other **`generate*`** exports the segment needs.
-3. **Metadata API** (when present): **`metadata`**, **`viewport`**, and other related **`export const`** values typed from **`next`**.
-4. **Colocated `interface`** or **`type`** used only by the exports above; place each **immediately above** the export it belongs to.
-5. **Layout props** shape (**`interface`** when possible) for the default layout component.
-6. **Layout component** (implementation), then **`export default`**.
-
-## Documentation in component modules
-
-- In **role-suffix-free** **`*.tsx`** component modules (typical **`ui`** folders), do **not** add documentation comments by default on the **primary component export** or on **peer top-level declarations** in that module (colocated **`interface`** or **`type`** for **`${ComponentName}Props`**, constants, helpers). Add docs only when a non-obvious constraint must be explained.
-- Effect hooks and lint or type suppressions still need TSDoc, as the documentation rule requires.
+- Use `next/dynamic` with `import()` for heavy or action-gated UI with a real bundle or SSR benefit. Map named exports to default when needed.
+- Use `{ ssr: false }` only for modules that cannot run on the server. Add `loading` or `Suspense` when useful.

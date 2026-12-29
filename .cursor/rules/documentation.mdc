@@ -1,73 +1,27 @@
 ---
 description: TSDoc requirements for TypeScript and TSX source
-globs: 'src/**/*.{ts,tsx}'
+globs: '**/*.{ts,tsx}'
 alwaysApply: false
 ---
 
-# Documentation (TSDoc)
+# TSDoc
 
-Applies to the **frontend TypeScript/TSX source tree**. Comments for agents and humans must be **in English**. The project uses **`eslint-plugin-tsdoc`** (`tsdoc/syntax` on TS/TSX); **invalid** TSDoc breaks lint.
+- Write comments in English. Place multiline TSDoc immediately above the documented item.
+- Write every explanatory comment as TSDoc, including inside functions and tests. Use `//` only for directives and `{/* */}` only between JSX children.
+- Put `/**` and `*/` on separate lines. Start each body line with an asterisk and a space.
+- Summarize the contract first. Use tags only to add information beyond the signature and summary.
+- Explain constraints, side effects, mutations and errors not conveyed by names and types. Never enumerate destructured fields.
 
-## TSDoc block shape
+## Required coverage
 
-- Use a **multi-line** block: **`/**`** on its own first line; each body line uses the usual TSDoc margin (**asterisk, then one space, then text**); **`\*/`** on its own last line. Do **not\*\* put the whole comment on one line.
+- Document every export in `src` except components. Do it at the declaration, never at re-exports such as `export * from` in `index.ts`.
+- Leave components and non-exported declarations undocumented unless they have non-obvious behavior or constraints.
+- Document exported interfaces once, including field constraints. Never comment each field separately.
+- Document public methods of exported classes and functions exposed by constructors or factories.
+- In `*.enum.ts`, document the map, not its adjacent matching `ValueOf` alias.
+- In `*.test.ts`, one file-level suite summary suffices.
 
-## When TSDoc is mandatory
+## Always required, including in components and hooks
 
-- **Hook modules**: any **`*.ts`** and **`*.tsx`** whose basename is **`use` + PascalCase** (often one hook per file under **`hooks/`** or colocated). Put a TSDoc block **on each exported hook**, immediately above the **`export const`** line that declares the hook (name must start with **`use`**). See [Custom hooks](#custom-hooks).
-- **Role-suffixed modules**: any **`*.ts`** and **`*.tsx`** whose basename includes a **role suffix** from the architecture rule (**Grouping by kind inside segments**). Put TSDoc **on every exported** binding, **except** in **`*.enum.ts`** when the **`const`** map with **`as const`** is immediately followed by the matching **`export type Name = ValueOf<typeof Name>`** line. Then document **only** the **`const`**, put **no** TSDoc on the **`type`**, and leave **no** blank line between **`} as const`** and **`export type`**.
-- **`*.test.ts`**: one **file-level** TSDoc block at the top of the file is enough (what the suite covers); do not require TSDoc on every test case unless you want it for clarity.
-
-**`*.type.ts`** is role-suffixed; it is covered here and detailed in [Types in dedicated files](#types-in-dedicated-files).
-
-## React effect hooks
-
-Immediately **above every call** to a React effect API, add a **multi-line** TSDoc block (not a single-line `//`):
-
-- `useEffect`
-- `useLayoutEffect`
-- `useInsertionEffect`
-
-The block should state **why** the effect runs; add **`@remarks`** when cleanup or the dependency list is easy to misunderstand.
-
-## Custom hooks
-
-For every **`use*` hook** exported from **its own module** (see [When TSDoc is mandatory](#when-tsdoc-is-mandatory)):
-
-- Place the TSDoc block **immediately above** the exported hook (`export const useHook`).
-- Use **any TSDoc tags that fit** (e.g. **`@remarks`** when SSR and client differ), not only **`@param`** and **`@returns`**.
-- If the hook only wraps effects, still document the **hook's public contract**; effect-level blocks above `useEffect`, `useLayoutEffect`, and `useInsertionEffect` remain **mandatory** per the previous section.
-
-## Types in dedicated files
-
-For files named **`*.type.ts`** (and only those, not **`*.enum.ts`** variant maps, atoms, or a colocated `interface` or `type` inside a component file):
-
-- Put object shapes, unions, inferred aliases, and other dedicated type declarations in **`*.type.ts`** under a **`types`** folder.
-- Add a TSDoc block **above each exported `interface` or `type`**.
-- Use **any suitable TSDoc tags** (e.g. **`@remarks`** for invariants callers must know).
-- Keep the **summary line** concise; add tags only when they add information beyond the type's fields.
-
-## Lint and type suppressions
-
-When a check is turned off in **`*.ts`** or **`*.tsx`**, put a **multi-line** TSDoc block **immediately above** the suppression. The block states **why** the check is off. A restatement of the rule name is not enough.
-
-This applies to **`eslint-disable`**, **`eslint-disable-next-line`**, **`eslint-disable-line`**, **`@ts-expect-error`**, **`@ts-ignore`**, and **`@ts-nocheck`**. The same block is required inside a component file, including files that otherwise stay without TSDoc.
-
-```ts
-/**
- * The library types this callback argument as `any`, and this call site cannot narrow it.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-```
-
-A stylesheet disable such as **`stylelint-disable`** has no TSDoc. Explain it with a short comment in the stylesheet, as in the style conventions.
-
-## What this rule does not require
-
-- Role-suffix-free **`*.tsx`** component modules stay without TSDoc by default; the exception is in the TSX conventions (**Documentation in component modules**).
-
-## Consistency
-
-- Prefer **one summary line**, then add whichever standard TSDoc tags apply. Use the same **summary-first, then tags** shape across hooks and role-suffixed modules (this is about comment layout, not **`import`** order).
-- **Wording in these rule files**: prefer **words** that state the relation (**from**, **to**, **and**, **or**, **then**, **matches**) instead of relying on **symbols alone** as shorthand (arrows, slash-only lists, and similar) so the rules stay easy to read and to search.
-- After edits, run the **package lint script** (must pass with **zero warnings** if that is CI policy). The only intentional exception is short-lived **`console.log`** during local debugging; remove it before merge.
+- Above every `useEffect`, `useLayoutEffect` and `useInsertionEffect` call, add TSDoc explaining why the effect is needed, not how it works.
+- Above every `eslint-disable` variant and `@ts-expect-error`, add TSDoc explaining why the error cannot be fixed instead.

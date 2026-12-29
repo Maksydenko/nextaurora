@@ -16,7 +16,7 @@ type: subject
 
 ## Type
 
-Use one type from the full [conventional-commit-types](https://github.com/commitizen/conventional-commit-types) set. That list is closed. Words such as hotfix, deps, or wip are not extra types.
+Use exactly one of the [conventional commit types](https://github.com/commitizen/conventional-commit-types) listed below.
 
 - **`feat`**: a new behavior.
 - **`fix`**: a correction of broken behavior.
@@ -42,8 +42,7 @@ Use one type from the full [conventional-commit-types](https://github.com/commit
 - Optional. Add it only when the change set has several distinct parts that the subject cannot name.
 - Separate it from the subject with one blank line.
 - Write the body as a list of `-` items. One item describes one change.
-- Start each item with an imperative verb, as in the subject (`Add`, `Rename`, `Remove`). Do not use the past tense (`Added`) or the present participle (`Adding`).
-- Capitalize the first letter of each item.
+- Start each item with a capitalized imperative verb.
 - End each item with a period.
 - Do not repeat the subject in an item. Say what changed, and name the reason only when it is not obvious.
 - Keep an item short, one line where possible. Split a long item into two.

@@ -1,114 +1,80 @@
 ---
-description: Code conventions for TypeScript and TSX source, covering naming, module layout, and quality bars
+description: TypeScript naming, module structure, logic and code quality
 globs: 'src/**/*.{ts,tsx}'
 alwaysApply: false
 ---
 
-# Frontend code conventions
+# TypeScript
 
-Conventions for **module structure**, **naming**, **deferred loading** (bundle and runtime), **lint hygiene**, and **quality bars**, broader than "code style" alone. Applies to the **frontend TypeScript/TSX source tree**. Targets **new** and refactored modules; legacy may diverge until touched.
+Apply to new and refactored modules. Leave unrelated legacy code alone.
 
-## Closed sets of literals (no TypeScript `enum`)
+## Exports and naming
 
-- Do **not** use TypeScript **`enum`**. Prefer a **`const` object** with **`as const`** and an **`export type`** alias that uses **`ValueOf`** with **`typeof`** on that same **`const`** binding, using the project **`ValueOf`** helper.
-- The **`enums/`** segment and **`*.enum.ts`** suffix mean a **finite variant map** implemented that way, not the **`enum`** language feature. In **`*.enum.ts`**, keep **`export type Name = ValueOf<typeof Name>`** directly under **`} as const`** with **no** empty line in between, and add TSDoc **only** on the **`const`** map, not on the **`type`** alias.
+- Prefer short, clear names and precise types over explanatory comments. Required TSDoc still applies.
+- Use named imports and exports. Use default ones only when a library, Next.js or SCSS Modules requires them.
+- Never abbreviate names of variables, props, object keys or types. Exceptions: the parameter abbreviations below, API-required names and established React and Next.js terms such as `props`, `params` and `ref`.
+- Include units in ambiguous numeric names (`delayMs`, `sizeBytes`, `remainingSeconds`).
+- Match each component export to its full PascalCase file stem (`Name.tsx` exports `Name`, `NameRole.tsx` exports `NameRole`).
+- For non-component modules, derive the primary export from the file stem without the dotted role.
+- Use lowerCamelCase for non-component functions (verb plus subject), objects, atoms, schemas and mocks.
+- Always prefix boolean variables with `is`, `has`, `can`, `should`, `will`, `did`, `was` or `needs` followed by a PascalCase name.
+- Keep destructured fields under their original names unless a rename is unavoidable.
+- Use SCREAMING_SNAKE_CASE for every module-level string, number or boolean constant, exported or private. Keep the boolean prefix and the lowerCamelCase file name (`isName.const.ts` exports `IS_NAME`). Next.js segment config exports keep their required names.
 
-## Stem from the filename
+## Types and functions
 
-- Take the file basename **without** **`*.ts`** and **`*.tsx`**.
-- Remove the **trailing role segment** (dot-suffix before the extension). The full set is listed in the architecture rule (**Grouping by kind inside segments**).
-- The result is the **stem**. The file's **primary** exported binding should use that stem (see casing below), not an unrelated name.
+- Use PascalCase for interfaces and type aliases. Never add type markers such as the `I` prefix.
+- Declare return types on exported functions.
 
-**Mocks (`.mock.ts`)**: treat **`.mock`** like any other role suffix; strip it so the **primary export identifier** matches the stem. If the public name and stem would diverge, **rename the file** so they stay aligned.
+## Variant maps
 
-## Casing
+- Never use TypeScript `enum`. In `*.enum.ts`, export an `as const` map named after the capitalized file stem. Related maps may share a module.
+- Follow each map immediately with `export type Name = ValueOf<typeof Name>` using the project helper. Leave no blank line.
 
-- **PascalCase**: exported **React components** only, plus **types**, **interfaces**, and **`const` variant maps**. In a **role-suffix-free** **`*.tsx`**, the primary component name **equals the stem**. A **`*.provider.tsx`**, **`*.document.tsx`**, or **`*.shell.tsx`** exports the capitalized stem plus the role word (**`name.provider.tsx`** exports **`NameProvider`**, **`name.shell.tsx`** exports **`NameShell`**).
-- **lowerCamelCase**: primary **functions**, **object literals**, **atoms**, **schemas**, **mock data**; identifier **equals the stem**. If the stem would be too generic after stripping the role suffix, **rename the file** so the stem is explicit.
-- **Variant maps** (**`*.enum.ts`**, not TS **`enum`**): the **`const`** map and its **`type`** alias share one **PascalCase** name, which is the capitalized stem. This is the name in code only: the filename stays **lowerCamelCase** (**`name.enum.ts`** exports **`Name`**). A module may add related maps.
-- **`SCREAMING_SNAKE_CASE`**: only for **non-exported** module-level constants that sit **next to** the primary component/function (same file scope, "peer" literals). Do not export `SCREAMING_SNAKE` bindings from `*.ts` and `*.tsx` as the public API.
+## Access and callbacks
 
-## Interfaces and types (naming)
+- For objects other than React props, read single-use properties directly and destructure repeated ones.
+- Access single-use array elements by index.
+- Destructure repeated array elements when clearer and free of unused bindings. Otherwise use indexing or a local.
+- Never destructure `ref.current`. Assign it to a named local ending in `Element` for DOM nodes.
 
-- Do **not** use **`interface`** or **`type`** name prefixes (e.g. no **`IUser`**) on exported or internal shapes; use **PascalCase** descriptive names only.
-- Prefer **`interface`** over **`type`** for object shapes (including component **`Props`**). Use **`type`** only when an **`interface`** cannot express it (e.g. a **union** of literals).
+## Parameter abbreviations
 
-## Function and boolean naming
+Only for function parameters (including callbacks and handlers) and catch bindings:
+`accumulator: acc`, `argument: arg`, `arguments: args`, `callback: cb`, `context: ctx`, `current: curr`, `element: el`, `elements: els`, `error: err`, `event: e`, `index: i`, `options: opts`, `parameter: param`, `parameters: params`, `previous: prev`, `request: req`, `response: res`.
 
-- **Functions**: **lowerCamelCase**, verb plus subject. **Booleans**: same casing with **`is`**, **`has`**, **`can`**, and similar (e.g. **`isOpen`**).
-
-## Destructuring, object layout, and small callbacks
-
-- **When to destructure**: Destructure from an object or array only when the same property or element is used more than once; for a single read, keep direct member or index access.
-- **Objects**: Use object destructuring (`{}`) when the rule above applies.
-- **Refs**: Do not destructure `current`; assign a named local binding from the ref value. For DOM-node refs, use the `Element` suffix for that local binding.
-- **Arrays**: Prefer array destructuring (`[]`) when it improves clarity and does not create unused bindings; otherwise use indexing or a small intermediate.
-- **`void` calls**: do not **`return`** a **`void`** call from a **`void`** handler; call it as its own statement.
-
-## Function parameter abbreviations
-
-Use the short form for **function parameters**: named functions, callbacks, and handlers. Also use it for the **`catch`** binding.
-
-| Full name                         | Short form                |
-| --------------------------------- | ------------------------- |
-| **`accumulator`**                 | **`acc`**                 |
-| **`argument`**, **`arguments`**   | **`arg`**, **`args`**     |
-| **`callback`**                    | **`cb`**                  |
-| **`context`**                     | **`ctx`**                 |
-| **`current`**                     | **`curr`**                |
-| **`element`**, **`elements`**     | **`el`**, **`els`**       |
-| **`error`**                       | **`err`**                 |
-| **`event`**                       | **`e`**                   |
-| **`index`**                       | **`i`**                   |
-| **`options`**                     | **`opts`**                |
-| **`parameter`**, **`parameters`** | **`param`**, **`params`** |
-| **`previous`**                    | **`prev`**                |
-| **`request`**                     | **`req`**                 |
-| **`response`**                    | **`res`**                 |
-
-- The table is **closed**. Write any other name in full (**`value`**, **`item`**, **`row`**, **`breakpoint`**).
-- **`e`** means an event only. An error is always **`err`**.
-- When two parameters would get the same name, keep them distinct: **`i`** then **`j`** for nested indexes, or a qualified name such as **`parseErr`**.
-- A qualified name keeps its full words, apart from the qualifiers **`prev`** and **`curr`**: **`prevValue`**, **`currIndex`**.
-- Do **not** apply the table to variables, **`Props`** and other interface fields, object keys, destructured property names, type names, or names that a library API requires.
+- Keep unlisted names in full. Preserve destructured property names and API-required names.
+- Reserve `e` for events. Resolve collisions with `i` then `j` or qualified names like `parseErr`.
+- In other qualified names abbreviate only `prev` and `curr`.
 
 ## Conditions
 
-- For **`.length`** checks, prefer **`.length > 0`** over **`!!...length`**.
-- For conditional selection, the **most preferred** form is **dispatch by object/function map** across all alternatives (`?:`, `if/else`, and `switch`) whenever a map can express the same behavior clearly. Preferred pattern: **`{ a: onA, b: onB }[key]`**.
+- Prefer `.length > 0` over `!!value.length`.
+- Prefer lookup maps for discrete values and action dispatch. For closed key sets, prefer `satisfies Record<Key, Value>` to check exhaustiveness.
+- Preserve lazy evaluation: map keys to functions when only the selected branch should run.
+- Use ternaries for simple boolean choices. Avoid nested ternaries.
+- Use guard clauses for early exits and `if/else` for ranges or complex predicates.
+- In functions that return nothing, exit early with a bare `return` on its own line.
+- Use `switch` when narrowing a discriminated union.
 
-## Guard clauses (early return)
+## Module structure
 
-- Prefer **early return** to reduce nesting depth in functions and handlers: instead of wrapping the main path in **`if (condition) { ... }`**, invert the check with a guard clause (**`if (!condition) { return }`**) and keep the main logic at the base indentation level.
+1. Imports.
+2. Private helpers and module constants.
+3. Primary interface or type immediately above the primary export.
+4. Primary export, then rare secondary exports. Prefer separate modules.
 
-## Deferred dependencies (`import()`)
+## Dependencies and UI copy
 
-- Prefer **`await import('...')`** only inside user-driven or rare paths, not for every page load.
-- The **same pattern** is appropriate for **bundle optimization** when a dependency is **large** or **rarely used** and **not** on the critical path for first paint; split it so most users never pay the cost up front.
-- Typical places: async mutation/request handlers, submit handlers, click-driven flows, post-condition branches, and heavy optional integrations.
-- Keep **static imports** for hot-path dependencies needed on first render or shared by most code paths.
-- Load from a **stable module boundary** (feature or public API barrel) when possible, not deep private internals.
-- Do **not** sprinkle `import()` "for optimization" without a **concrete** reason (measured or heavy module, optional feature, or action-gated flow); otherwise prefer static imports (**YAGNI**).
+- Never import `next/router`.
+- Use `@/i18n/navigation` for locale-aware navigation and `next/navigation` for APIs the wrappers lack.
+- Use `next-intl` for UI copy. Reuse matching translation keys and add new keys in every supported locale.
+- Prefer static imports for first render and common paths. Use `await import()` through a stable public API only for heavy dependencies that first render does not need and that load after a user action or in a rare code branch.
+- Use literal characters in UI copy, not HTML entity names.
 
-## Order inside a module
+## Code quality
 
-1. **`import`s**.
-2. **Non-exported** helpers and **non-exported** module-level constants ( **`SCREAMING_SNAKE`** literals here when they are fixed magic values lifted from logic).
-3. The **primary** **`interface`** (or **`type`** only if required) for the primary export (**`${ComponentName}Props`** for components) **immediately above** that export.
-4. **TSDoc** on the primary export **only where mandatory** by your project documentation policy (not on role-suffix-free UI **`*.tsx`** component exports by default).
-5. The **primary export**, then any rare secondary exports (prefer splitting instead).
-
-## Lint and console output
-
-- **No warnings** on committed code: ESLint (including **`--max-warnings 0`** when used in CI), TypeScript, and other configured checks must be clean. A suppression needs a TSDoc block immediately above it that states why the check is turned off. The full requirement is **Lint and type suppressions** in **`documentation.mdc`**.
-- **Exception**: short-lived **`console.log`** while debugging locally is allowed; remove it before merge.
-
-## UI copy and message strings
-
-- In user-visible strings, type what you mean (e.g. a real **`&`** for "and"), not HTML entity names such as **`&amp;`**.
-
-## Magic numbers, DRY, KISS, YAGNI
-
-- **No magic numbers** (or unexplained string literals) in logic: extract to **`*.const.ts`**, **`*.enum.ts`**, **`*.config.ts`**, or a **named** local or shared constant.
-- Prefer **small**, **reused** helpers over duplication (**DRY**); prefer the **simplest** readable shape over cleverness (**KISS**).
-- **YAGNI**: do not add APIs, indirection, or "future-proof" layers until a **concrete** need exists in the codebase.
+- **Magic numbers**: Replace unexplained numeric and string literals in logic with named constants. Keep self-explanatory literals inline.
+- **DRY**: Reuse existing logic. Extract duplication when it represents the same responsibility.
+- **KISS**: Prefer the simplest readable solution. Avoid unnecessary abstractions and indirection.
+- **YAGNI**: Do not introduce APIs, configuration, dependencies or abstractions without a concrete current need.

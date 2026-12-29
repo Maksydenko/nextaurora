@@ -1,74 +1,39 @@
 ---
-description: Frontend style conventions for SCSS Modules, tokens, responsive rules, and stylelint hygiene
+description: Frontend style conventions for SCSS Modules, tokens, responsive rules, and stylelint suppressions
 globs: '**/*.scss'
 alwaysApply: false
 ---
 
-# Frontend style conventions
+# SCSS Modules
 
-Conventions for the frontend styling layer. This covers SCSS Modules, global styles boundaries, naming, responsive rules, and stylelint hygiene.
-
-## Style scope and structure
-
-- Use **SCSS Modules** for component-local styles (`*.module.scss`) colocated with UI components.
-- Keep global styles and shared Sass setup only in **`application/styles`**.
-- Do not add global resets or global tag styling inside component module styles.
-
-## Host class stays unstyled
-
-The parent's **`className`** lands on the same host element as **`.block`**. Component-owned declarations on that element fight the parent class, so the host stays free of them. The markup side of this rule is in the TSX conventions (**External `className` and an unstyled host**).
-
-- The **`.block`** rule stays empty of properties. It may exist only as the nesting parent for **`&__element`** rules.
-- Put the component's own layout and visuals on **`&__element`** rules for inner elements.
+- Colocate styles by replacing `.tsx` with `.module.scss`.
+- Keep global styles, resets, global tag selectors and shared Sass setup in `application/styles` only.
+- Use lowerCamelCase BEM names: `block`, `&__element`, `&_modifier`. The block must match the full component name in lowerCamelCase (`BlockShell` → `.blockShell`).
+- Leave `.block` free of declarations for parent placement. Put layout and visuals under `&__element`.
+- Add class comments only for selectors that do not spell out the full class name, such as `&__element` or `&_modifier`. Put the full class name alone immediately above each selector, including each grouped branch. Put explanations above the class comment.
 
 ```scss
 .block {
-  // .block__element
-  &__element {
+  // .block__a
+  &__a,
+  // .block__b
+  &__b {
     // own styles
   }
 }
 ```
 
-## Naming inside module styles
+- Nest everything that `&` can express: elements, modifiers, pseudo-classes, pseudo-elements, attributes and compound selectors. Put each part on its own level: `&:hover` inside `&:not(:disabled)`, not `&:not(:disabled):hover`.
+- Split descendant chains into nested blocks. Omit redundant `&` before combinators: nest `+ .block__element` under `&__element` instead of `& + &`.
 
-- Use one BEM-like pattern: **`block`**, **`&__element`**, **`&_modifier`**. Keep class tokens **lowerCamelCase**. The root **`block`** class should match the component filename stem.
-- When nesting uses **`&`** shorthand and the **full** class token does not appear on the selector line, put **`// .block__element`** immediately above **`&__element`** (that comment line: token only, no blank line before the rule). **Omit** that comment when the selector line already contains **`.block__element`** literally. Do **not** add prose, parentheses, or cross-references on the token-only comment line; put any extra context on a **separate** comment line **above** it.
-- When several **`&__element`** branches are **comma-grouped** into one rule block, put **one** token-only comment immediately above **each** branch’s **`&__…`** (same idea as the single-branch rule). **Example:** **`// .block__a`** / **`&__a,`** / **`// .block__b`** / **`&__b {`**. Do **not** put several full-class tokens in **one** comment line.
+## Values and layout
 
-## Tokens and values
+- Prefer tokens and helpers from `application/styles/module` over literals. Use relative units such as `rem()` for spacing and typography where possible.
+- Use mobile-first queries with shared breakpoint variables. End pixel ranges at `*.98px`.
+- Prefer `gap` in flex/grid and `place-items: center` for grid centering. If margins are necessary, prefer trailing edges.
+- Use physical longhands, never logical `inline` or `block` axis properties. The `inset` shorthand is allowed.
 
-- Prefer shared design tokens from `application/styles/module` over ad-hoc literals.
-- Prefer helper units from the module (e.g. **`rem()`**) for spacing and typography.
-- Avoid hard-coded magic values when the same intent already exists in shared variables.
-- Avoid pixel units where a relative/tokenized value can express the same intent.
-- For fractional values, prefer decimal notation over equivalent percentages when both are valid.
+## Overrides and suppressions
 
-## Responsive rules
-
-- Keep a mobile-first baseline and scale layout via shared breakpoint variables.
-- Use breakpoints from the shared vars layer instead of ad-hoc media values.
-- Keep media-query strategy consistent within one module (avoid mixed, conflicting patterns in the same file).
-- For pixel breakpoint edges, use the **`*.98`** convention so adjacent ranges do not overlap (e.g. **`max-width: 767.98px`**).
-
-## Layout and spacing
-
-- Prefer layout spacing with **`gap`** in flex/grid containers instead of directional margins.
-- If margins are unavoidable, prefer **trailing-edge** physical longhands over **leading-edge** ones.
-- For centering in grid layouts, prefer **`place-items: center`**.
-- Do **not** use **logical-axis** CSS (property names that use **`inline`** or **`block`** as an axis segment); prefer **physical** longhands. The **`inset`** shorthand alone is **allowed**.
-
-## Nesting and compound selectors
-
-- After **`&`**, do not keep **descendant** chains or other long compounds on **one line**; **split with nesting** under **`&`**. Prefer nested blocks over one long **`&`** chain when another class shares the selector line. When a nested selector **starts with a combinator**, omit a redundant leading **`&`**. For token-only comments, follow [Naming inside module styles](#naming-inside-module-styles). **One illustration:** **`+ .block__element`** nested under **`&__element`**, not **`& + &`** for the same entity.
-
-## Third-party overrides
-
-- Use `:global(...)` only when targeting third-party library markup.
-- Use `!important` only for third-party overrides that cannot be resolved by specificity.
-- When using either pattern above, add a short inline comment explaining why it is required.
-
-## Stylelint hygiene
-
-- Run the package stylelint script after edits; committed code must pass with zero warnings if CI enforces it.
-- A **`stylelint-disable`**, **`stylelint-disable-next-line`**, or **`stylelint-disable-line`** needs a short comment that states why the check is turned off. Stylesheets have no TSDoc.
+- Reserve `:global(...)` for third-party markup and `!important` for third-party overrides that specificity cannot resolve. Explain each use inline.
+- Justify every `stylelint-disable` variant with a short comment.

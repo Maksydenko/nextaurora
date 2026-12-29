@@ -1,90 +1,50 @@
 ---
-description: Feature-Sliced Design layout for the Next.js source tree, covering layers, slices, segments, and file naming
-alwaysApply: true
+description: FSD slices, public APIs, file names and role suffixes
+globs: 'src/**/*.{ts,tsx}'
+alwaysApply: false
 ---
 
-# Frontend architecture (FSD + Next.js)
+# Source structure
 
-**Feature-Sliced Design** with Next.js-oriented naming. Conventions below apply to the **app source root** (the directory that contains the Next.js `app` router tree and FSD layers).
-
-## Layer mapping (Next.js vs classic FSD)
-
-**Layers** (FSD names, from top to bottom of the import graph): **`app`**, **`pages`**, **`widgets`**, **`features`**, **`entities`**, **`shared`**. Do not use **`processes`**, which is deprecated in current FSD. Add only the layers your product needs. Here **`application`** matches **`app`**, **`views`** matches **`pages`**; **`widgets`**, **`features`**, **`entities`**, **`shared`** keep FSD folder names.
-
-- **Classic `app` and this project `application`**: bootstrap layer (global styles, providers, shells, document and layout glue, translations), not routable page UI.
-- **Classic `pages` and this project `views`**: route-level UI and slice `model`, composed from thin App Router entry files.
-- **Next.js `app` routes**: keep route modules (`page`, `layout`, and similar) minimal in **`*.tsx`** and import screen UI from the **`views`** layer via path alias.
+- `application`: global styles, providers, shells, document and layout glue, translations.
+- Keep i18n routing and config in a small dedicated module without domain logic.
+- `views`: put screens in `ui` and screen-specific logic and data in `model`.
 
 ## Slices and segments
 
-- **Slice** = one business vertical: `<layer>/<sliceName>/` (e.g. one screen's UI under **`views`**).
-- **Segments**: FSD defines five: **`ui`**, **`model`**, **`lib`**, **`api`**, **`config`**. Use only those a slice needs.
-- **Public API**: each slice exposes a root **`index.ts`** (barrel). Prefer path aliases **`@/<layer>/<slice>/...`** (configure alias root to match the repo); import from the barrel, not deep private files.
+- Group `application` and `shared` directly by technical responsibility.
+- Group `views`, `widgets`, `features` and `entities` by business slice.
+- Within each slice, use only the segments needed: `ui`, `model`, `lib`, `api`, `config`.
+- Never import between slices of the same layer.
+- Expose each slice through `index.ts`.
+- Import another slice only through its public API: `@/<layerName>/<sliceName>` or `@/views/<groupName>/<sliceName>` for grouped pages. Never import its internals.
+- Use `@/` paths for every import from another slice or layer, including `application` and `shared`.
+- Inside a slice, use relative paths and never import from its own `index.ts`.
 
-## `views` (replaces classic "pages")
+## Page slices and groups
 
-- Primary screen UI lives in **`ui`** (top-level component file or folder when styles/parts are needed).
-- **`subpages`**: nested routes get a folder under **`ui/subpages/<kebab-case>/`** per URL segment; each extra URL segment adds another nested **`subpages`** folder.
-- **`model`** segment: slice-specific schemas, constants, utils, mocks, types, grouped by **kind** (see [Grouping by kind inside segments](#grouping-by-kind-inside-segments)).
+- Each page is an independent slice with its own segments and `index.ts`, either directly under `views/` or inside a group of related pages.
+- A group contains only page slice directories. Do not add code, segments or an `index.ts` to the group itself.
+- Never import between pages, even within a group. Move shared code to the appropriate lower layer: `widgets`, `features`, `entities` or `shared`.
+- Group pages by purpose, independently of URL structure. Define routes in `src/app`.
 
-## `application` (name for the FSD "app" layer)
+## UI
 
-- Global **styles**, **providers**, **shells**, **document** wrappers, **i18n** message bundles: no routable page UI here; that stays in **`views`**.
+- Use PascalCase for all component files (`Name.tsx`). Keep Next.js reserved filenames in `src/app`.
+- Add a component role only when it clarifies the component's purpose. Most components need none.
+- Write component roles only as PascalCase suffixes, never after a period. In `application`, use `documents/NameDocument.tsx`, `providers/NameProvider.tsx` and `shells/NameShell.tsx`.
+- When colocating styles or parts, name the folder after the full component name, including any role (`NameRole/`).
+- When a folder holds two or more components with the same role, group them in a subfolder named after the role in plural lowerCamelCase (`roles/`) with its own `index.ts`. If `parts/` exists there, put the subfolder inside it. Do not create `parts/` just for this.
+- Keep subcomponents in sibling `parts/` and re-export all from `parts/index.ts`.
+- Keep each styled part and its styles in its own PascalCase folder. Use sibling parts or lift them to `ui` instead of nesting `parts/`.
 
-## `ui` and `parts` (widgets, entities, shared UI)
+## Non-component TypeScript files
 
-- The main component for a folder may sit next to **`*.module.scss`** (e.g. a **PascalCase** folder whose primary file is matching **`*.tsx`**).
-- **Subcomponents** live in **`parts/`** beside that UI.
-- **`parts/index.ts`**: re-export all part modules.
-- **Part with own styles**: use a **PascalCase subfolder** for the part and its `*.module.scss`; do not put a loose `*.module.scss` next to a single flat part file under **`parts/`**.
-- **No nested `parts`**: do not put a **`parts`** folder inside another **`parts`** folder; split into siblings or lift to parent **`ui`**.
-
-## Grouping by kind inside segments
-
-In **segments** that hold slice-local TypeScript (typically **`model`**, **`lib`**, **`config`**, see _Slices and segments_ above), group files by **kind** into subfolders, each with an **`index.ts`** barrel, even for a single file of that kind.
-
-**Kind** subfolders and the matching **role suffix** on **`*.ts`** and **`*.tsx`** (the dot-segment before the final extension):
-
-| Folder          | Role suffix                              |
-| --------------- | ---------------------------------------- |
-| **`enums`**     | **`.enum`**                              |
-| **`types`**     | **`.type`**                              |
-| **`constants`** | **`.const`**                             |
-| **`configs`**   | **`.config`**                            |
-| **`schemas`**   | **`.schema`**                            |
-| **`mocks`**     | **`.mock`**                              |
-| **`data`**      | **`.data`**                              |
-| **`utils`**     | **`.util`**                              |
-| **`services`**  | **`.service`**                           |
-| **`stores`**    | **`.store`**                             |
-| **`atoms`**     | **`.atom`**                              |
-| **`contexts`**  | **`.context`**                           |
-| **`providers`** | **`.provider`**                          |
-| **`documents`** | **`.document`**                          |
-| **`shells`**    | **`.shell`**                             |
-| **`hooks`**     | none, the file is **`use` + PascalCase** |
-
-Unit tests use **`*.test.ts`**.
-
-## File naming: sub-extensions
-
-- **Components** (`*.tsx` **without** a role suffix per [Grouping by kind inside segments](#grouping-by-kind-inside-segments)): **no** dot-style suffix; use **PascalCase** consistent with the main export. Any **`*.tsx`** with a role suffix is **Other kinds**, not this bullet.
-- **Hooks** (`*.ts` and **`*.tsx`**): **no** dot-style role suffix; file name is **`use` + PascalCase** (the `use` prefix is required for hooks).
-- **Other kinds**: **dot suffix** and folder as in [Grouping by kind inside segments](#grouping-by-kind-inside-segments), including the **`*.test.ts`** note.
-
-## Folder and file casing
-
-- **App Router** URL segments and **`views/.../subpages/`** paths: **kebab-case** (e.g. **`feature-name`**).
-- **React component** folders and files: **PascalCase**; primary **`*.tsx`** has **no** role suffix and matches the main export basename.
-- **Non-component** folders and role-suffixed **`*.ts`** and **`*.tsx`**: **lowerCamelCase**; segment folder names and suffix pairing follow [Grouping by kind inside segments](#grouping-by-kind-inside-segments).
-
-## Next.js routes vs `views`
-
-- **`app/**/page.tsx`**: keep the file thin (locale, metadata, framework setup), then render screen UI imported from the **`views`\*\* barrel (named or default export).
-- **Shared page prop types** and cross-route types: **`shared/model`** (or your shared types layer), not **`application`**.
-
-## Cross-cutting notes
-
-- **i18n routing/config**: keep a small dedicated module; do not mix heavy domain logic into it.
-- Prefer **absolute imports** via the configured path alias.
-- New slices should **mirror** an existing slice's **segments** (e.g. **`model`**) and public **`index.ts`** layout rather than inventing a one-off structure.
+- Use lowerCamelCase for non-component folders and all role-suffixed file stems.
+- In segments such as `model`, `lib` and `config`, group files by kind with an `index.ts` per folder, even for one file.
+- Use `<moduleName>.<role>.ts` or `<moduleName>.<role>.tsx` with a singular role. Folder and role pairs:
+  - `enums: enum`, `types: type`, `constants: const`, `configs: config`, `schemas: schema`
+  - `mocks: mock`, `data: data`, `utils: util`, `services: service`, `stores: store`
+  - `atoms: atom`, `contexts: context`
+- Place custom hooks in `<segmentName>/hooks/` as `useName.ts` or `useName.tsx`.
+- Unit tests: `*.test.ts`.
