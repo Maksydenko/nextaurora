@@ -1,14 +1,14 @@
 import type { JSX, ReactNode } from 'react'
 
-import clsx from 'clsx'
+import { clsx } from 'clsx'
 
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
 import { inter, jetbrainsMono, type Locale, NodeEnv } from '@/shared/config'
 
-import { AppProviders } from '../providers/AppProviders'
-import { AppShell } from '../shells/AppShell'
+import { AppProvider } from '../providers/AppProvider'
+import { AppShell } from '../shells/AppShell/AppShell'
 
 import '@/application/styles/globals.scss'
 
@@ -28,7 +28,7 @@ export const RootDocument = async ({
     suppressHydrationWarning
   >
     <body>
-      <AppProviders locale={locale}>
+      <AppProvider locale={locale}>
         <AppShell>{children}</AppShell>
 
         {process.env.NODE_ENV !== NodeEnv.Development && (
@@ -38,7 +38,7 @@ export const RootDocument = async ({
             <SpeedInsights />
           </>
         )}
-      </AppProviders>
+      </AppProvider>
     </body>
   </html>
 )

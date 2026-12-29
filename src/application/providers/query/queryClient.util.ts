@@ -16,7 +16,9 @@ const makeQueryClient = (): QueryClient =>
   new QueryClient({
     defaultOptions: {
       dehydrate: {
-        // Include pending queries in dehydration
+        /**
+         * Includes pending queries in dehydration.
+         */
         shouldDehydrateQuery: query =>
           defaultShouldDehydrateQuery(query) ||
           query.state.status === QueryStatus.Pending
@@ -40,13 +42,17 @@ export const getQueryClient = (): QueryClient => {
   let browserQueryClient: null | QueryClient = null
 
   if (isServer) {
-    // Server: always make a new query client
+    /**
+     * On the server, always creates a new query client.
+     */
     return makeQueryClient()
   } else {
-    // Browser: make a new query client if we don't already have one
-    // This is very important, so we don't re-make a new client if React
-    // suspends during the initial render. This may not be needed if we
-    // have a suspense boundary BELOW the creation of the query client
+    /**
+     * In the browser, creates a new query client only if one does not exist
+     * yet. This is very important because it avoids recreating the client if
+     * React suspends during the initial render. It may not be needed if there
+     * is a Suspense boundary below the creation of the query client.
+     */
     if (!browserQueryClient) {
       browserQueryClient = makeQueryClient()
     }

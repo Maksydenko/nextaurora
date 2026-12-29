@@ -23,18 +23,22 @@ interface AppShellProps {
 
 export const AppShell = ({ children }: AppShellProps): JSX.Element => {
   const pathname = usePathname()
-  const [isSidebarOpen, setSidebarOpen] = useState(false)
+  /**
+   * Pathname the sidebar was opened on; navigating away collapses it in the same render.
+   */
+  const [sidebarPathname, setSidebarPathname] = useState<null | string>(null)
+  const isSidebarOpen = sidebarPathname === pathname
 
   const closeSidebar = useCallback(() => {
-    setSidebarOpen(false)
+    setSidebarPathname(null)
   }, [])
 
-  /**
-   * Collapses the sidebar whenever the pathname changes (including locale).
-   */
-  useEffect(() => {
-    closeSidebar()
-  }, [pathname, closeSidebar])
+  const changeSidebarOpen = useCallback(
+    (isOpen: boolean) => {
+      setSidebarPathname(isOpen ? pathname : null)
+    },
+    [pathname]
+  )
 
   /**
    * Collapses the sidebar when the viewport crosses the desktop breakpoint.
@@ -64,7 +68,7 @@ export const AppShell = ({ children }: AppShellProps): JSX.Element => {
       <div className={s.appShell__body}>
         <Sidebar
           isSidebarOpen={isSidebarOpen}
-          onSidebarOpenChange={setSidebarOpen}
+          onSidebarOpenChange={changeSidebarOpen}
         />
 
         <main className={s.appShell__main}>{children}</main>

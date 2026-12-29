@@ -4,18 +4,18 @@ import { ThemeProvider } from 'next-themes'
 
 import type { Locale } from '@/shared/config'
 
-import { NextIntlProvider } from './nextIntl.provider'
-import { QueryProvider } from './query/query.provider'
+import { NextIntlProvider } from './NextIntlProvider'
+import { QueryProvider } from './query/QueryProvider'
 
-interface AppProvidersProps {
+interface AppProviderProps {
   children: ReactNode
   locale: Locale
 }
 
-export const AppProviders = ({
+export const AppProvider = ({
   children,
   locale
-}: AppProvidersProps): JSX.Element => (
+}: AppProviderProps): JSX.Element => (
   <QueryProvider>
     <NextIntlProvider locale={locale}>
       <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
