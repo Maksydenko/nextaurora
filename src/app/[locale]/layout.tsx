@@ -14,9 +14,7 @@ interface GenerateStaticParamsReturn {
 }
 
 export const generateStaticParams = (): GenerateStaticParamsReturn[] =>
-  routing.locales.map(locale => ({
-    locale
-  }))
+  routing.locales.map(locale => ({ locale }))
 
 interface LocaleLayoutProps extends PageProps {
   children: ReactNode

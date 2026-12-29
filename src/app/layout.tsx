@@ -2,9 +2,7 @@ import type { ReactNode } from 'react'
 
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
-  manifest: '/manifest.webmanifest'
-}
+export const metadata: Metadata = { manifest: '/manifest.webmanifest' }
 
 interface RootLayoutProps {
   children: ReactNode

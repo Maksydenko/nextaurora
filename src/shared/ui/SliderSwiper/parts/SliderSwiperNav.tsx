@@ -8,11 +8,7 @@ import {
 
 import { clsx } from 'clsx'
 import { HiChevronDown } from 'react-icons/hi2'
-import type {
-  SwiperClass,
-  SwiperProps,
-  SwiperRef
-} from 'swiper/react'
+import type { SwiperClass, SwiperProps, SwiperRef } from 'swiper/react'
 
 import { Direction, SlideDirection } from '@/shared/model'
 

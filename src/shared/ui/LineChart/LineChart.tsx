@@ -23,25 +23,13 @@ const CHART_SECONDARY_COLOR = 'var(--muted-color)'
 const CHART_DOT_RING_COLOR = 'var(--main-bg-color)'
 
 const CHART_AREA_GRADIENTS = [
-  {
-    id: 'line-chart-main',
-    stopColor: CHART_MAIN_COLOR
-  },
-  {
-    id: 'line-chart-additional',
-    stopColor: CHART_SECONDARY_COLOR
-  }
+  { id: 'line-chart-main', stopColor: CHART_MAIN_COLOR },
+  { id: 'line-chart-additional', stopColor: CHART_SECONDARY_COLOR }
 ] as const
 
 const CHART_AREA_GRADIENT_STOPS = [
-  {
-    offset: '0%',
-    stopOpacity: 0.4
-  },
-  {
-    offset: '100%',
-    stopOpacity: 0
-  }
+  { offset: '0%', stopOpacity: 0.4 },
+  { offset: '100%', stopOpacity: 0 }
 ] as const
 
 export interface LineChartDatum {
@@ -96,12 +84,7 @@ export const LineChart = ({
     >
       <AreaChart
         data={extendedData}
-        margin={{
-          bottom: 5,
-          left: -20,
-          right: 0,
-          top: 20
-        }}
+        margin={{ bottom: 5, left: -20, right: 0, top: 20 }}
       >
         <defs>
           {CHART_AREA_GRADIENTS.map(({ id, stopColor }) => (
@@ -131,9 +114,7 @@ export const LineChart = ({
         <Tooltip
           content={<LineChartTooltip />}
           cursor={false}
-          position={{
-            y: 0
-          }}
+          position={{ y: 0 }}
         />
 
         <Area

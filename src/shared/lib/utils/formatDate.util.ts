@@ -22,6 +22,4 @@ export const formatDate = ({
   format = DateFormat.ddDDyyyy,
   locale = Locale.Default
 }: FormatDateOptions): string =>
-  DateTime.fromISO(date.toISOString(), {
-    locale
-  }).toFormat(format)
+  DateTime.fromISO(date.toISOString(), { locale }).toFormat(format)

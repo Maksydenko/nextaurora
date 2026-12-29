@@ -33,11 +33,7 @@ export const Accordion = ({
   const rootProps =
     rest.type === 'multiple'
       ? rest
-      : {
-          collapsible: true,
-          type: 'single' as const,
-          ...rest
-        }
+      : { collapsible: true, type: 'single' as const, ...rest }
 
   return (
     <AccordionPrimitive.Root

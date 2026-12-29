@@ -10,11 +10,7 @@ import { DateFormat } from '@/shared/model'
 
 import s from '../LineChart.module.scss'
 
-type LineChartTickProps = XAxisProps & {
-  payload?: {
-    value: string
-  }
-}
+type LineChartTickProps = XAxisProps & { payload?: { value: string } }
 
 export const LineChartTick = ({
   payload,
@@ -26,9 +22,7 @@ export const LineChartTick = ({
   return (
     <g
       className={s.lineChartTick}
-      style={{
-        translate: `${String(x ?? 0)}px ${String(y ?? 0)}px`
-      }}
+      style={{ translate: `${String(x ?? 0)}px ${String(y ?? 0)}px` }}
     >
       {!!payload?.value && (
         <circle

@@ -1,10 +1,6 @@
 import type { HTMLInputTypeAttribute, InputHTMLAttributes } from 'react'
 
-import type {
-  FieldValues,
-  Path,
-  RegisterOptions
-} from 'react-hook-form'
+import type { FieldValues, Path, RegisterOptions } from 'react-hook-form'
 
 import type { Option } from './option.type'
 

@@ -35,10 +35,7 @@ const requestConfig = getRequestConfig(async ({ requestLocale }) => {
 
   const messages = await importMessages(TRANSLATIONS, locale)
 
-  return {
-    locale,
-    messages
-  }
+  return { locale, messages }
 })
 
 export default requestConfig

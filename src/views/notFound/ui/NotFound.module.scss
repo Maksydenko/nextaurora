@@ -59,7 +59,7 @@
     border-right-style: solid;
     border-right-width: rem(1);
 
-     @include on-dark {
+    @include on-dark {
       border-right-color: $gray30010;
     }
 

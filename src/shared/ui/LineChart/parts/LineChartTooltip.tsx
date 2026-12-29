@@ -37,9 +37,7 @@ export const LineChartTooltip = ({
         <div
           key={item.dataKey}
           className={s.lineChartTooltip__item}
-          style={{
-            color: item.color
-          }}
+          style={{ color: item.color }}
         >
           <p className={s.lineChartTooltip__value}>{item.value}</p>
 

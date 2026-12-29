@@ -14,9 +14,5 @@ export const invalidateQueries = async (
   queryKeys: QueryKey[]
 ): Promise<PromiseSettledResult<void>[]> =>
   Promise.allSettled(
-    queryKeys.map(key =>
-      queryClient.invalidateQueries({
-        queryKey: [key]
-      })
-    )
+    queryKeys.map(key => queryClient.invalidateQueries({ queryKey: [key] }))
   )

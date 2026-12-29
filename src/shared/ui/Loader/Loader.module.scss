@@ -11,8 +11,8 @@
     aspect-ratio: 1;
     content: '';
     background:
-      radial-gradient(farthest-side, $gray900 94%, transparent)
-        top/em(8, 40) em(8, 40) no-repeat,
+      radial-gradient(farthest-side, $gray900 94%, transparent) top/em(8, 40)
+        em(8, 40) no-repeat,
       conic-gradient(transparent 30%, $gray900);
     border-radius: 50%;
     mask: radial-gradient(

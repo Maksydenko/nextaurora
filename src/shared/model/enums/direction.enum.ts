@@ -12,8 +12,5 @@ export type Direction = ValueOf<typeof Direction>
 /**
  * Prev/next slide intent for Swiper-style components.
  */
-export const SlideDirection = {
-  Next: 'next',
-  Prev: 'prev'
-} as const
+export const SlideDirection = { Next: 'next', Prev: 'prev' } as const
 export type SlideDirection = ValueOf<typeof SlideDirection>

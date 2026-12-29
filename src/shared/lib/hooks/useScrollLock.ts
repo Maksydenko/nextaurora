@@ -60,8 +60,5 @@ export const useScrollLock = (inerts: string[] = []): UseScrollLockReturn => {
     }
   }, [inerts, isScrollLocked])
 
-  return {
-    isScrollLocked,
-    setIsScrollLocked
-  }
+  return { isScrollLocked, setIsScrollLocked }
 }

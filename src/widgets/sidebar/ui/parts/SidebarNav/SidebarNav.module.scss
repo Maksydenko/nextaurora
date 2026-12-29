@@ -29,7 +29,7 @@
     gap: rem(8);
     border-left: rem(1) solid $gray200;
 
-     @include on-dark {
+    @include on-dark {
       border-left-color: $white10;
     }
   }
@@ -65,7 +65,7 @@
       color: var(--main-color);
       border-left-color: $gray90025;
 
-       @include on-dark {
+      @include on-dark {
         border-left-color: $white25;
       }
     }
@@ -94,7 +94,7 @@
         border-radius: rem(1);
         translate: 0 -50%;
 
-         @include on-dark {
+        @include on-dark {
           background: $white;
         }
       }

@@ -7,9 +7,7 @@ const withNextIntl = createNextIntlPlugin()
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  turbopack: {
-    root: path.join(__dirname, '..')
-  }
+  turbopack: { root: path.join(__dirname, '..') }
 }
 
 export default withNextIntl(nextConfig)

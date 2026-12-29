@@ -26,7 +26,7 @@
     border-right: rem(1) solid var(--border-color);
     box-shadow: rem(4) 0 rem(24) $black14;
 
-     @include on-dark {
+    @include on-dark {
       box-shadow: rem(4) 0 rem(32) $black45;
     }
   }

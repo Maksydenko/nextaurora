@@ -44,9 +44,7 @@ export const Timer = ({
     [labelsProp]
   )
 
-  const { days, hours, minutes, seconds } = useTimer({
-    ...timerProps
-  })
+  const { days, hours, minutes, seconds } = useTimer({ ...timerProps })
 
   /**
    * Defers rendering live countdown values until after mount.
