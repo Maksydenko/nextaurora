@@ -8,11 +8,12 @@ import { Translation } from '@/shared/config'
 import { generateMetaTitle } from '@/shared/lib'
 import type { PageProps, Params } from '@/shared/model'
 
+/**
+ * Sets the document title of the home page.
+ */
 export const generateMetadata = async ({
   params
-}: PageProps): Promise<{
-  title: string
-}> => {
+}: PageProps): Promise<{ title: string }> => {
   const { locale } = await params
   // eslint-disable-next-line unused-imports/no-unused-vars
   const tShared = await getTranslations({
@@ -20,9 +21,7 @@ export const generateMetadata = async ({
     namespace: Translation.Shared
   })
 
-  return {
-    title: generateMetaTitle('Home')
-  }
+  return { title: generateMetaTitle('Home') }
 }
 
 interface HomePageProps {

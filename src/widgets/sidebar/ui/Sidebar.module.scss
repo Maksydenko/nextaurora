@@ -4,6 +4,7 @@
   position: sticky;
   top: $header-height;
   bottom: 0;
+  display: none;
   flex: 0 0 $sidebar-width;
   align-self: stretch;
   max-height: calc(100dvh - #{$header-height});
@@ -11,8 +12,8 @@
   background: var(--sidebar-bg);
   border-right: rem(1) solid var(--border-color);
 
-  @media (max-width: $lg) {
-    display: none;
+  @media (min-width: $lg) {
+    display: block;
   }
 
   // .sidebar__nav

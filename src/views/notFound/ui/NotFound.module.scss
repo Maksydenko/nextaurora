@@ -27,19 +27,19 @@
   // .notFound__content
   &__content {
     display: flex;
-    flex-direction: row;
-    gap: 0;
-    align-items: stretch;
+    flex-direction: column;
+    gap: rem(8);
+    align-items: center;
     justify-content: center;
     max-width: 100%;
     padding-right: rem(16);
     padding-left: rem(16);
     text-align: center;
 
-    @media (max-width: $sm) {
-      flex-direction: column;
-      gap: rem(8);
-      align-items: center;
+    @media (min-width: $sm) {
+      flex-direction: row;
+      gap: 0;
+      align-items: stretch;
     }
   }
 
@@ -48,26 +48,21 @@
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    padding-right: rem(24);
-    margin-right: rem(24);
-    font-size: rem(30);
+    font-size: rem(24);
     font-weight: 800;
     line-height: 1.2;
     color: var(--main-color);
     letter-spacing: -0.025em;
-    border-right-color: $gray90010;
-    border-right-style: solid;
-    border-right-width: rem(1);
 
-     @include on-dark {
+    @include on-dark {
       border-right-color: $gray30010;
     }
 
-    @media (max-width: $sm) {
-      padding-right: 0;
-      margin-right: 0;
-      font-size: rem(24);
-      border-right: none;
+    @media (min-width: $sm) {
+      padding-right: rem(24);
+      margin-right: rem(24);
+      font-size: rem(30);
+      border-right: rem(1) solid $gray90010;
     }
   }
 
@@ -76,14 +71,14 @@
     display: flex;
     flex-direction: column;
     gap: rem(16);
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     max-width: rem(480);
-    text-align: left;
+    text-align: center;
 
-    @media (max-width: $sm) {
-      align-items: center;
-      text-align: center;
+    @media (min-width: $sm) {
+      align-items: flex-start;
+      text-align: left;
     }
   }
 
@@ -100,10 +95,10 @@
     font-size: rem(14);
     line-height: 1.5;
     color: var(--muted-color);
-    text-align: left;
+    text-align: center;
 
-    @media (max-width: $sm) {
-      text-align: center;
+    @media (min-width: $sm) {
+      text-align: left;
     }
   }
 }

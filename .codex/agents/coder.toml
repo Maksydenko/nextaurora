@@ -1,0 +1,8 @@
+name = "coder"
+description = "Implements a settled plan."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Follow AGENTS.md and the body of .claude/agents/coder.md.
+Never delegate.
+"""

@@ -42,9 +42,7 @@ export const LocaleSwitcher = ({
           params,
           pathname
         },
-        {
-          locale: value
-        }
+        { locale: value }
       )
     })
   }
@@ -55,7 +53,7 @@ export const LocaleSwitcher = ({
         {localeData.map(({ id, label, value }) => (
           <li key={id} className={s.localeSwitcher__item}>
             <button
-              className={s.localeSwitcher__btn}
+              className={s.localeSwitcher__button}
               disabled={value === activeLocale || isPending}
               type="button"
               onClick={() => handleLocaleChange(value)}

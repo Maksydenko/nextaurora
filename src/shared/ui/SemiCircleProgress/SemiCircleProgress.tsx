@@ -8,6 +8,10 @@ import s from './SemiCircleProgress.module.scss'
 
 import 'react-circular-progressbar/dist/styles.css'
 
+/**
+ * Props for `SemiCircleProgress`. `value` is a percentage from 0 to 100,
+ * `aspectRatio` is the drawn share of the full circle from 0 to 1.
+ */
 export interface SemiCircleProgressProps {
   aspectRatio?: number
   children?: ReactNode

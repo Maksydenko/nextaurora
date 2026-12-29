@@ -1,7 +1,7 @@
-import { isBrowser } from './isBrowser.const'
+import { IS_BROWSER } from './isBrowser.const'
 
 /**
  * `true` when the runtime reports touch capability (coarse pointer / maxTouchPoints).
  */
-export const isTouchScreen =
-  isBrowser && ('ontouchstart' in window || navigator.maxTouchPoints > 0)
+export const IS_TOUCH_SCREEN =
+  IS_BROWSER && ('ontouchstart' in window || navigator.maxTouchPoints > 0)

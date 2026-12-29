@@ -36,15 +36,7 @@ export const Image = ({
           <NextImage
             quality={quality}
             src={src}
-            {...(width && height
-              ? {
-                  height,
-                  width
-                }
-              : {
-                  fill,
-                  sizes
-                })}
+            {...(width && height ? { height, width } : { fill, sizes })}
             ref={imgRef}
             onLoad={() => {
               setIsLoading(false)

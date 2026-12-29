@@ -1,6 +1,6 @@
 'use client'
 
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 
 import { clsx } from 'clsx'
 import type {
@@ -19,6 +19,18 @@ import PhoneInputWithCountrySelect, {
 import s from './Phone.module.scss'
 
 import 'react-phone-number-input/style.css'
+
+const findCountryByPhone = (phone?: string): Country | undefined => {
+  if (!phone) {
+    return
+  }
+
+  const countryCode = phone.slice(1).split(' ')[0]
+
+  return getCountries().find(
+    country => getCountryCallingCode(country) === countryCode
+  )
+}
 
 interface PhoneProps<T extends FieldValues> {
   'aria-describedby'?: string
@@ -42,7 +54,6 @@ export const Phone = <T extends FieldValues>({
   required,
   ...rest
 }: PhoneProps<T>): ReactNode => {
-  const [currentCountry, setCurrentCountry] = useState<Country | undefined>()
   const {
     formState: { errors },
     register,
@@ -56,30 +67,25 @@ export const Phone = <T extends FieldValues>({
     onChange,
     ...restRegister
   } = register(name, options)
-  const phoneValue = watch(name)
+  const phoneValue = watch(name) as string | undefined
+  const [currentCountry, setCurrentCountry] = useState(() =>
+    findCountryByPhone(phoneValue)
+  )
+  const [prevPhoneValue, setPrevPhoneValue] = useState(phoneValue)
 
   /**
-   * Updates the default country from the E.164 value so the flag selector matches the dial code.
-   *
-   * @remarks Parses the calling-code segment after the leading `+`; no-op when the value is empty.
+   * Keeps the flag selector in sync with the dial code during render, not in an effect.
+   * The last matched country stays when the value is empty or its code is unknown.
    */
-  useEffect(() => {
-    if (!phoneValue) {
-      return
+  if (phoneValue !== prevPhoneValue) {
+    setPrevPhoneValue(phoneValue)
+
+    const matchedCountry = findCountryByPhone(phoneValue)
+
+    if (matchedCountry) {
+      setCurrentCountry(matchedCountry)
     }
-
-    const countryCode = phoneValue.slice(1).split(' ')[0]
-
-    const matchedCountry = getCountries().find(
-      country => getCountryCallingCode(country) === countryCode
-    )
-
-    if (!matchedCountry) {
-      return
-    }
-
-    setCurrentCountry(matchedCountry as Country)
-  }, [phoneValue])
+  }
 
   const control = (
     <PhoneInputWithCountrySelect
@@ -96,7 +102,7 @@ export const Phone = <T extends FieldValues>({
       international
       onChange={value => {
         setValue(name, value as PathValue<T, Path<T>>)
-        trigger(name)
+        void trigger(name)
       }}
       {...rest}
       {...restRegister}

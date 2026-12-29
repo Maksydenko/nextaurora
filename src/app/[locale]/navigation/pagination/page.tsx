@@ -2,7 +2,7 @@ import type { JSX } from 'react'
 
 import { setRequestLocale } from 'next-intl/server'
 
-import { PaginationView } from '@/views/navigation'
+import { PaginationView } from '@/views/navigation/pagination'
 
 import { generateMetaTitle } from '@/shared/lib'
 import type { PageProps } from '@/shared/model'
@@ -11,6 +11,9 @@ interface PaginationSearchParams {
   page?: string
 }
 
+/**
+ * Sets the document title of the pagination page.
+ */
 export const generateMetadata = async (): Promise<{ title: string }> => ({
   title: generateMetaTitle('Pagination')
 })

@@ -22,12 +22,12 @@
 
   // .lineChart__yAxis
   &__yAxis {
-    font-size: rem(12);
-    line-height: em(14.63, 12);
+    font-size: rem(10);
+    line-height: em(12.19, 10);
 
-    @media (max-width: $md) {
-      font-size: rem(10);
-      line-height: em(12.19, 10);
+    @media (min-width: $md) {
+      font-size: rem(12);
+      line-height: em(14.63, 12);
     }
 
     :global(.recharts-cartesian-axis-line) {
@@ -50,12 +50,12 @@
 }
 
 .lineChartTick {
-  font-size: rem(12);
-  line-height: em(14.63, 12);
+  font-size: rem(8);
+  line-height: em(9.75, 8);
 
-  @media (max-width: $md) {
-    font-size: rem(8);
-    line-height: em(9.75, 8);
+  @media (min-width: $md) {
+    font-size: rem(12);
+    line-height: em(14.63, 12);
   }
 }
 
@@ -63,7 +63,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: rem(10);
+  gap: rem(3);
   align-items: center;
   padding: rem(14);
   background: $gray50;
@@ -71,8 +71,8 @@
   filter: drop-shadow(0 rem(4) rem(4) $gray40020);
   translate: -60% 0;
 
-  @media (max-width: $md) {
-    gap: rem(3);
+  @media (min-width: $md) {
+    gap: rem(10);
   }
 
   // .lineChartTooltip__item
@@ -96,24 +96,24 @@
 
   // .lineChartTooltip__value
   &__value {
-    font-size: rem(18);
+    font-size: rem(12);
     font-weight: 600;
-    line-height: em(21.94, 18);
+    line-height: em(14.63, 12);
 
-    @media (max-width: $md) {
-      font-size: rem(12);
-      line-height: em(14.63, 12);
+    @media (min-width: $md) {
+      font-size: rem(18);
+      line-height: em(21.94, 18);
     }
   }
 
   // .lineChartTooltip__label
   &__label {
-    font-size: rem(12);
-    line-height: em(14.63, 12);
+    font-size: rem(8);
+    line-height: em(9.75, 8);
 
-    @media (max-width: $md) {
-      font-size: rem(8);
-      line-height: em(9.75, 8);
+    @media (min-width: $md) {
+      font-size: rem(12);
+      line-height: em(14.63, 12);
     }
   }
 }

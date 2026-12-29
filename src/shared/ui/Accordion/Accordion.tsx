@@ -2,7 +2,7 @@
 
 import type { JSX, ReactNode } from 'react'
 
-import clsx from 'clsx'
+import { clsx } from 'clsx'
 import { HiChevronDown } from 'react-icons/hi2'
 
 import * as AccordionPrimitive from '@radix-ui/react-accordion'
@@ -33,11 +33,7 @@ export const Accordion = ({
   const rootProps =
     rest.type === 'multiple'
       ? rest
-      : {
-          collapsible: true,
-          type: 'single' as const,
-          ...rest
-        }
+      : { collapsible: true, type: 'single' as const, ...rest }
 
   return (
     <AccordionPrimitive.Root

@@ -2,7 +2,9 @@ import { createNavigation } from 'next-intl/navigation'
 
 import { routing } from './routing'
 
-// Lightweight wrappers around Next.js' navigation APIs
-// that will consider the routing configuration
+/**
+ * Locale-aware wrappers around the Next.js navigation APIs. Use them instead of
+ * `next/link` and `next/navigation` for internal links.
+ */
 export const { getPathname, Link, redirect, usePathname, useRouter } =
   createNavigation(routing)

@@ -1,6 +1,6 @@
 import type { JSX } from 'react'
 
-import type { MapProps } from './map.interface'
+import type { MapProps } from './map.type'
 import { MapInner } from './parts'
 
 const markerPinDataUrl = (): string => {
@@ -13,8 +13,7 @@ const markerPinDataUrl = (): string => {
 
 const DEFAULT_MARKER_ICON = markerPinDataUrl()
 
-export type { MapPlace } from './map.interface'
-
+export type { MapPlace } from './map.type'
 
 export const Map = ({
   apiKey,

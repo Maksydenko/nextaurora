@@ -1,6 +1,6 @@
 import { atom } from 'jotai'
 
-import type { Option } from '../interfaces/option.interface'
+import type { Option } from '../types/option.type'
 
 /**
  * Client-side breadcrumb trail for the shell header; cleared when nothing sets it.

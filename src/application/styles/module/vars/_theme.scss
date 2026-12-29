@@ -11,5 +11,13 @@
 @include mixins.theme-var('field-bg', colors.$black4, colors.$white4);
 @include mixins.theme-var('field-shadow', colors.$black12, colors.$white12);
 @include mixins.theme-var('field-shadow-strong', colors.$black, colors.$white);
-@include mixins.theme-var('field-selection-bg', colors.$black15, colors.$white18);
-@include mixins.theme-var('field-selection-color', colors.$white, colors.$gray950);
+@include mixins.theme-var(
+  'field-selection-bg',
+  colors.$black15,
+  colors.$white18
+);
+@include mixins.theme-var(
+  'field-selection-color',
+  colors.$white,
+  colors.$gray950
+);

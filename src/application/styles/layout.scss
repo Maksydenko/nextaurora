@@ -2,7 +2,11 @@
 
 // Scrollbar styles
 
-@include theme-var('scroll-color', hsl(220 9% 46% / 0.45), hsl(215 14% 64% / 0.35));
+@include theme-var(
+  'scroll-color',
+  hsl(220 9% 46% / 0.45),
+  hsl(215 14% 64% / 0.35)
+);
 @include theme-var('scroll-bg', hsl(220 14% 96%), hsl(215 28% 17%));
 
 ::-webkit-scrollbar {

@@ -4,9 +4,10 @@
   display: flex;
   gap: em(8, 16);
   justify-content: center;
+  font-size: rem(14);
 
-  @media (max-width: $md) {
-    font-size: rem(14);
+  @media (min-width: $md) {
+    font-size: inherit;
   }
 
   // .pagination__icon

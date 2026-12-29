@@ -1,6 +1,6 @@
 import {
   type JSX,
-  type MutableRefObject,
+  type RefObject,
   useCallback,
   useEffect,
   useState
@@ -8,11 +8,7 @@ import {
 
 import { clsx } from 'clsx'
 import { HiChevronDown } from 'react-icons/hi2'
-import type {
-  SwiperClass,
-  SwiperProps,
-  SwiperRef
-} from 'swiper/react'
+import type { SwiperClass, SwiperProps, SwiperRef } from 'swiper/react'
 
 import { Direction, SlideDirection } from '@/shared/model'
 
@@ -23,7 +19,7 @@ interface SliderSwiperNavProps {
   initialSlide: SwiperProps['initialSlide']
   loop: SwiperProps['loop']
   slidesLength: number
-  swiperRef: MutableRefObject<SwiperRef>
+  swiperRef: RefObject<null | SwiperRef>
 }
 
 export const SliderSwiperNav = ({

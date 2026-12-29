@@ -18,10 +18,6 @@ export const useInvalidateAtom = (
 
   return (): Promise<PromiseSettledResult<void>[]> =>
     Promise.allSettled(
-      queryKeys.map(key =>
-        queryClient.invalidateQueries({
-          queryKey: [key]
-        })
-      )
+      queryKeys.map(key => queryClient.invalidateQueries({ queryKey: [key] }))
     )
 }

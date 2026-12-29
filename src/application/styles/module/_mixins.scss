@@ -19,10 +19,10 @@
 
   // If there is less container
   @if $type == 1 {
-    #{$property}: utils.rem($start-size);
+    #{$property}: $calc-size;
 
-    @media (max-width: ($width-from + px)) {
-      #{$property}: $calc-size;
+    @media (min-width: ($width-from + px)) {
+      #{$property}: utils.rem($start-size);
     }
   }
   // If there is more container

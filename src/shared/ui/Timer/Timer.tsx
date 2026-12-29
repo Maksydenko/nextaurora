@@ -1,12 +1,17 @@
 'use client'
 
-import { type JSX, useEffect, useMemo, useState } from 'react'
+import { type JSX, useMemo } from 'react'
 
 import { clsx } from 'clsx'
 import { useTimer } from 'react-timer-hook'
 
+import { useMounted } from '@/shared/lib'
+
 import s from './Timer.module.scss'
 
+/**
+ * Unit labels shown next to the timer values.
+ */
 export interface TimerLabels {
   day: string
   hour: string
@@ -23,44 +28,35 @@ const DEFAULT_LABELS: TimerLabels = {
   second: 's'
 }
 
+/**
+ * Props for `Timer`. Accepts all `useTimer` options, and omitted labels use the
+ * default ones.
+ */
 export type TimerProps = UseTimerOptions & {
   className?: string
   labels?: Partial<TimerLabels>
 }
 
-/**
- * Countdown display built on `react-timer-hook`, with optional label overrides.
- *
- * @remarks Forwards timer options to `useTimer`. Default labels are short unit suffixes (`d`, `h`, `m`, `s`).
- */
 export const Timer = ({
   className,
   labels: labelsProp,
   ...timerProps
 }: TimerProps): JSX.Element => {
-  const [isClient, setIsClient] = useState(false)
+  /**
+   * `react-timer-hook` output differs between SSR and CSR; gating avoids a hydration mismatch.
+   */
+  const isMounted = useMounted()
   const labels = useMemo(
     () => ({ ...DEFAULT_LABELS, ...labelsProp }),
     [labelsProp]
   )
 
-  const { days, hours, minutes, seconds } = useTimer({
-    ...timerProps
-  })
-
-  /**
-   * Defers rendering live countdown values until after mount.
-   *
-   * @remarks `react-timer-hook` output differs between SSR and CSR; gating avoids a hydration mismatch.
-   */
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
+  const { days, hours, minutes, seconds } = useTimer({ ...timerProps })
 
   return (
     <div className={clsx(className, s.timer)}>
       <div className={s.timer__body}>
-        {isClient && (
+        {isMounted && (
           <>
             <div className={s.timer__count}>
               <p className={s.timer__value}>{days}</p>

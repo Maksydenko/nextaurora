@@ -79,14 +79,16 @@
     }
   }
 
-  &:not(:has(:disabled)):not(:has([aria-invalid='true'])) {
-    .field__control {
-      &:hover {
-        box-shadow: 0 0 0 rem(1) var(--field-shadow-strong);
-      }
+  &:not(:has(:disabled)) {
+    &:not(:has([aria-invalid='true'])) {
+      .field__control {
+        &:hover {
+          box-shadow: 0 0 0 rem(1) var(--field-shadow-strong);
+        }
 
-      &:focus-within {
-        box-shadow: 0 0 0 rem(2) var(--field-shadow-strong);
+        &:focus-within {
+          box-shadow: 0 0 0 rem(2) var(--field-shadow-strong);
+        }
       }
     }
   }

@@ -12,7 +12,7 @@ import { useEffect } from 'react'
  */
 export const useWindowListener = (type: string, listener: () => void): void => {
   /**
-   * Registers the listener, invokes it for the current state, and removes it on teardown.
+   * Keeps the caller in sync with the window from mount, even before the first event fires.
    */
   useEffect(() => {
     listener()

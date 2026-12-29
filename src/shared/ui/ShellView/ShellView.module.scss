@@ -1,14 +1,14 @@
 @use '@/application/styles/module' as *;
 
 .shellView {
-  padding: rem(32) 0 rem(64);
+  padding: rem(16) 0 rem(40);
 
-  @media (max-width: $lg) {
+  @media (min-width: $md) {
     padding: rem(20) 0 rem(48);
   }
 
-  @media (max-width: $md) {
-    padding: rem(16) 0 rem(40);
+  @media (min-width: $lg) {
+    padding: rem(32) 0 rem(64);
   }
 
   // .shellView__body
@@ -32,8 +32,10 @@
 
   // .shellView__breadcrumbs
   &__breadcrumbs {
-    @media (max-width: $lg) {
-      display: none;
+    display: none;
+
+    @media (min-width: $lg) {
+      display: block;
     }
   }
 

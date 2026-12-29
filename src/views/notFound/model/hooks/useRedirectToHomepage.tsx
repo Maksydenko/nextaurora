@@ -16,9 +16,7 @@ const SECONDS_TO_REDIRECT = 10
  *
  * @remarks Must run in a client component; uses Next.js `useRouter` for navigation.
  */
-export const useRedirectToHomepage = (): {
-  time: number
-} => {
+export const useRedirectToHomepage = (): { time: number } => {
   const [time, setTime] = useState(SECONDS_TO_REDIRECT)
   const { push } = useRouter()
 

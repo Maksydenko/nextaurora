@@ -34,29 +34,30 @@
   // According to breakpoints
   @else {
     width: 100%;
+    max-width: none;
     margin: 0 auto;
 
-    @if vars.$max-width-container > 0 {
-      & {
-        max-width: utils.rem(vars.$container-width);
-      }
-    } @else {
+    @if not (vars.$max-width-container > 0) {
       @if vars.$container-padding > 0 {
         padding-right: utils.rem(calc(vars.$container-padding / 2));
         padding-left: utils.rem(calc(vars.$container-padding / 2));
       }
     }
 
-    @media (max-width: vars.$xl) {
-      max-width: utils.rem(970);
-    }
-
-    @media (max-width: vars.$lg) {
+    @media (min-width: vars.$md) {
       max-width: utils.rem(750);
     }
 
-    @media (max-width: vars.$md) {
-      max-width: none;
+    @media (min-width: vars.$lg) {
+      max-width: utils.rem(970);
+    }
+
+    @media (min-width: vars.$xl) {
+      @if vars.$max-width-container > 0 {
+        max-width: utils.rem(vars.$container-width);
+      } @else {
+        max-width: none;
+      }
     }
 
     @if vars.$container-padding > 0 and vars.$max-width-container > 0 {

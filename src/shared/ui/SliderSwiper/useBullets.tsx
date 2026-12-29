@@ -2,7 +2,7 @@ import type { SwiperProps } from 'swiper/react'
 
 import { addBreakpointDesktop } from './addBreakpointDesktop.util'
 
-import type { Breakpoint, Breakpoints } from './breakpoints.interface'
+import type { Breakpoint, Breakpoints } from './breakpoints.type'
 
 interface UseBulletsParams {
   breakpoints?: Breakpoints
@@ -32,10 +32,7 @@ export const useBullets = ({
   }
 
   const breakpointsArray: Breakpoint[] = Object.entries(breakpoints).map(
-    ([, { isBreakpoint, slidesPerView: slides }]) => ({
-      isBreakpoint,
-      slides
-    })
+    ([, { isBreakpoint, slidesPerView: slides }]) => ({ isBreakpoint, slides })
   )
 
   const breakpointsWithDesktop = addBreakpointDesktop(

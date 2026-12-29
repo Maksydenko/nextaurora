@@ -23,8 +23,5 @@ export const formatNumber = ({
     return ''
   }
 
-  return number.toLocaleString(locales, {
-    useGrouping,
-    ...options
-  })
+  return number.toLocaleString(locales, { useGrouping, ...options })
 }

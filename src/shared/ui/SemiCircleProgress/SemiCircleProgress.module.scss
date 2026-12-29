@@ -20,13 +20,13 @@
 
   // .semiCircleProgress__text
   &__text {
-    font-size: rem(22);
+    font-size: rem(18);
     font-weight: 700;
     line-height: 1.2;
     color: $sky500;
 
-    @media (max-width: $md) {
-      font-size: rem(18);
+    @media (min-width: $md) {
+      font-size: rem(22);
     }
   }
 

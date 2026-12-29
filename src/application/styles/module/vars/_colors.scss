@@ -28,6 +28,7 @@ $black12: sassColor.change($black, $alpha: 0.12);
 $black14: sassColor.change($black, $alpha: 0.14);
 $black15: sassColor.change($black, $alpha: 0.15);
 $black45: sassColor.change($black, $alpha: 0.45);
+
 $white4: sassColor.change($white, $alpha: 0.04);
 $white6: sassColor.change($white, $alpha: 0.06);
 $white10: sassColor.change($white, $alpha: 0.1);
@@ -35,6 +36,7 @@ $white12: sassColor.change($white, $alpha: 0.12);
 $white18: sassColor.change($white, $alpha: 0.18);
 $white25: sassColor.change($white, $alpha: 0.25);
 $white45: sassColor.change($white, $alpha: 0.45);
+
 $gray30010: sassColor.change($gray300, $alpha: 0.1);
 $gray40020: sassColor.change($gray400, $alpha: 0.2);
 $gray9004: sassColor.change($gray900, $alpha: 0.04);
@@ -42,5 +44,8 @@ $gray9005: sassColor.change($gray900, $alpha: 0.05);
 $gray9006: sassColor.change($gray900, $alpha: 0.06);
 $gray90010: sassColor.change($gray900, $alpha: 0.1);
 $gray90025: sassColor.change($gray900, $alpha: 0.25);
+$gray9505: sassColor.change($gray950, $alpha: 0.05);
+$gray95010: sassColor.change($gray950, $alpha: 0.1);
+
 $sky5008: sassColor.change($sky500, $alpha: 0.08);
 $sky50018: sassColor.change($sky500, $alpha: 0.18);

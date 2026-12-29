@@ -40,17 +40,19 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcher): JSX.Element => {
         setTheme(value)
       }}
     >
-      {themes.map(({ icon: Icon, id, label, value }) => (
-        <ToggleGroup.Item
-          key={id}
-          aria-label={label}
-          className={s.themeSwitcher__item}
-          disabled={value === selectedTheme}
-          value={value}
-        >
-          <Icon className={s.themeSwitcher__icon} aria-hidden />
-        </ToggleGroup.Item>
-      ))}
+      <div className={s.themeSwitcher__body}>
+        {themes.map(({ icon: Icon, id, label, value }) => (
+          <ToggleGroup.Item
+            key={id}
+            aria-label={label}
+            className={s.themeSwitcher__item}
+            disabled={value === selectedTheme}
+            value={value}
+          >
+            <Icon className={s.themeSwitcher__icon} aria-hidden />
+          </ToggleGroup.Item>
+        ))}
+      </div>
     </ToggleGroup.Root>
   )
 }
