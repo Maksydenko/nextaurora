@@ -1,5 +1,5 @@
 ---
-name: commit-message
+name: commit
 description: Use when drafting or reviewing a Git commit message for this project.
 ---
 
