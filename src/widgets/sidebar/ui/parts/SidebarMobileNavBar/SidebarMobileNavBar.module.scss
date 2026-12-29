@@ -4,19 +4,19 @@
   position: sticky;
   top: $header-height;
   z-index: 85;
-  display: none;
+  display: flex;
   align-items: center;
   height: $sidebar-mobile-nav-height;
-  padding: 0 rem(24);
+  padding: 0 rem(16);
   background: var(--main-bg-color);
 
-  @media (max-width: $sm) {
-    padding-right: rem(16);
-    padding-left: rem(16);
+  @media (min-width: $sm) {
+    padding-right: rem(24);
+    padding-left: rem(24);
   }
 
-  @media (max-width: $lg) {
-    display: flex;
+  @media (min-width: $lg) {
+    display: none;
   }
 
   // .sidebarMobileNavBar__button

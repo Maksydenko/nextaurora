@@ -13,12 +13,12 @@
   &__container {
     width: 100%;
     max-width: none;
-    padding-right: rem(24);
-    padding-left: rem(24);
+    padding-right: rem(16);
+    padding-left: rem(16);
 
-    @media (max-width: $sm) {
-      padding-right: rem(16);
-      padding-left: rem(16);
+    @media (min-width: $sm) {
+      padding-right: rem(24);
+      padding-left: rem(24);
     }
   }
 
@@ -57,11 +57,11 @@
   // .header__content
   &__content {
     display: flex;
-    gap: rem(24);
+    gap: rem(10);
     align-items: center;
 
-    @media (max-width: $lg) {
-      gap: rem(10);
+    @media (min-width: $lg) {
+      gap: rem(24);
     }
   }
 }

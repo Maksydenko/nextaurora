@@ -46,19 +46,18 @@
   &__link {
     display: inline-block;
     padding: rem(2) rem(20);
-    padding-left: rem(16);
     margin-left: rem(-1);
-    font-size: rem(14);
-    line-height: em(24, 14);
+    font-size: rem(16);
+    line-height: em(32, 16);
     color: var(--muted-color);
     border-left: rem(1) solid transparent;
     transition: 0.2s ease;
     transition-property: color, border-color;
 
-    @media (max-width: $sm) {
-      padding-left: rem(20);
-      font-size: rem(16);
-      line-height: em(32, 16);
+    @media (min-width: $sm) {
+      padding-left: rem(16);
+      font-size: rem(14);
+      line-height: em(24, 14);
     }
 
     &:hover {

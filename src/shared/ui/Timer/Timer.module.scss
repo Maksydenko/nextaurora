@@ -1,25 +1,25 @@
 @use '@/application/styles/module' as *;
 
 .timer {
-  min-height: rem(40);
-  padding: rem(10);
+  min-height: rem(33);
+  padding: rem(8);
   background: $sky500;
   border-radius: rem(8);
 
-  @media (max-width: $md) {
-    min-height: rem(33);
-    padding: rem(8);
+  @media (min-width: $md) {
+    min-height: rem(40);
+    padding: rem(10);
   }
 
   // .timer__body
   &__body {
     display: flex;
-    gap: rem(12);
+    gap: rem(10);
     align-items: center;
     justify-content: center;
 
-    @media (max-width: $md) {
-      gap: rem(10);
+    @media (min-width: $md) {
+      gap: rem(12);
     }
   }
 
@@ -38,16 +38,15 @@
         position: absolute;
         right: rem(-6);
         z-index: 100;
-        width: rem(4);
+        width: rem(2);
         aspect-ratio: 1;
         content: '';
         background: $gray50;
         border-radius: 50%;
         opacity: 0;
 
-        @media (max-width: $md) {
-          width: rem(2);
-          aspect-ratio: 1;
+        @media (min-width: $md) {
+          width: rem(4);
         }
       }
 
@@ -65,13 +64,13 @@
 
   // .timer__value
   &__value {
-    font-size: rem(16);
+    font-size: rem(14);
     font-weight: 700;
-    line-height: em(19.5, 16);
+    line-height: em(17.07, 14);
 
-    @media (max-width: $md) {
-      font-size: rem(14);
-      line-height: em(17.07, 14);
+    @media (min-width: $md) {
+      font-size: rem(16);
+      line-height: em(19.5, 16);
     }
   }
 
@@ -80,12 +79,12 @@
     display: flex;
     align-items: flex-end;
     padding: rem(4) 0;
-    font-size: rem(10);
-    line-height: em(12.19, 10);
+    font-size: rem(8);
+    line-height: em(9.75, 8);
 
-    @media (max-width: $md) {
-      font-size: rem(8);
-      line-height: em(9.75, 8);
+    @media (min-width: $md) {
+      font-size: rem(10);
+      line-height: em(12.19, 10);
     }
   }
 }
