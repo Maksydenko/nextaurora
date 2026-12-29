@@ -1,6 +1,11 @@
+---
+paths:
+  - 'src/**/*'
+---
+
 # Coder delegation
 
-This rule applies to the parent agent only. If you are the `coder` subagent, implement the task yourself and do not delegate.
+This rule applies to the parent agent only.
 
 ## When to delegate
 
@@ -28,7 +33,7 @@ Run one `coder` at a time. Run several in parallel only when each has its own gi
 1. Review the diff against the plan. Do not rely on the report alone.
 2. Check that each fix `coder` made addresses the cause, not the symptom, and is the simplest one that fits the project. Passing checks do not prove this.
 3. Run `bun run validate` before calling the work done.
-4. If something is wrong, including a poor fix, use `SendMessage` to resume the same `coder` by its agent ID with a specific fix and the error output. Start a new run only when the plan itself changed.
+4. If something is wrong, including a poor fix, resume the same `coder` with a specific fix and the error output. Start a new run only when the plan itself changed.
 5. If `coder` reports a conflict with the plan, correct the plan or ask the user. This does not count as a failed attempt.
 6. After two failed attempts, stop and tell the user what is blocking.
 
